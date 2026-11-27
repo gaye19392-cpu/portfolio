@@ -9,7 +9,8 @@ export const site = {
   email: 'xaviergaye824@gmail.com',
   whatsapp: {
     display: '+221 75 106 88 42',
-    href: 'https://wa.me/221751068842',
+    // Lien WhatsApp (QR de contact). Alternative : https://wa.me/221751068842
+    href: 'https://wa.me/qr/6T5IZ3A6AJLXI1',
   },
   phone: {
     display: '+221 78 836 55 50',

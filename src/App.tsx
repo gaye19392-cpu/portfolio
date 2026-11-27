@@ -7,7 +7,6 @@ import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { Services } from './components/Services';
 import { Skills } from './components/Skills';
-import { Testimonials } from './components/Testimonials';
 import { WhatsAppButton } from './components/WhatsAppButton';
 
 /**
@@ -28,7 +27,6 @@ export default function App() {
         <About />
         <Skills />
         <Services />
-        <Testimonials />
         <Contact />
       </main>
       <Footer />

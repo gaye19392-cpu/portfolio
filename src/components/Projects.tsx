@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Clock } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { projectCategories, projects, type Project } from '@/data/projects';
 import { SectionHeading } from './ui/SectionHeading';
@@ -98,16 +98,25 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       </div>
       <div className="px-6 pb-6">
-        <a
-          href={project.url}
-          className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-ink after:absolute after:inset-0 after:content-['']"
-          aria-label={`Voir le projet ${project.title}`}
-        >
-          Voir le projet
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-brand transition-transform duration-300 group-hover:rotate-45">
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        {project.url ? (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-ink after:absolute after:inset-0 after:content-['']"
+            aria-label={`Voir le projet ${project.title} (nouvel onglet)`}
+          >
+            Voir le projet
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-brand transition-transform duration-300 group-hover:rotate-45">
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </a>
+        ) : (
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink/60 ring-1 ring-ink/10">
+            <Clock className="h-3.5 w-3.5 text-brand-dark" aria-hidden="true" />
+            Bientôt en ligne
           </span>
-        </a>
+        )}
       </div>
     </article>
   );

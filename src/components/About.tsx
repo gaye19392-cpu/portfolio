@@ -20,11 +20,11 @@ export function About() {
           <div aria-hidden="true" className="absolute -inset-4 -z-0 rotate-3 rounded-[32px] bg-brand/80" />
           <img
             src={aboutPhoto}
-            alt={`${site.name} dans son espace de travail`}
+            alt={`Portrait de ${site.name} en costume`}
             width={800}
             height={1000}
             loading="lazy"
-            className="relative aspect-[4/5] w-full rounded-[28px] object-cover shadow-lift"
+            className="relative aspect-[4/5] w-full rounded-[28px] object-cover object-top shadow-lift"
           />
           <div className="absolute -bottom-6 -right-2 rounded-panel bg-white px-5 py-4 shadow-lift sm:-right-8">
             <p className="font-display text-3xl leading-none text-ink">Dakar 🇸🇳</p>
@@ -38,20 +38,25 @@ export function About() {
               <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-full bg-brand align-middle" />
               À propos
             </p>
-            <h2 id="about-title" className="heading-display mt-4 text-5xl sm:text-6xl lg:text-7xl">
+            <h2 id="about-title" className="heading-display mt-4 !leading-[1.02] text-5xl sm:text-6xl lg:text-7xl">
               Designer &amp; <span className="text-brand-dark">créateur</span> d’expériences
             </h2>
           </Reveal>
-          {/* À COMPLÉTER : métier, parcours, passion */}
+          {/* Texte de présentation — modifiable librement */}
           <Reveal delay={0.1}>
             <p className="mt-6 text-lg leading-relaxed text-ink/75">
-              Je suis Xavier Gaye, designer UI/UX et développeur web basé à Dakar. Depuis plusieurs années,
-              j’accompagne marques, startups et indépendants pour transformer leurs idées en identités fortes et
-              en interfaces claires, belles et efficaces.
+              Je m’appelle <strong className="font-semibold text-ink">Xavier Gaye</strong>, designer UI/UX et développeur
+              web basé à Dakar. Je conçois des identités visuelles, des interfaces et des sites web qui allient
+              esthétique, clarté et efficacité.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-ink/75">
-              Ma passion : trouver le point d’équilibre entre esthétique et usage, du premier croquis jusqu’au site
-              en ligne.
+              Ma force : maîtriser toute la chaîne, de l’idée à la mise en ligne. Je pars des besoins de mes clients,
+              je dessine les maquettes sur Figma, puis je les transforme en sites rapides et responsives avec React et
+              Tailwind CSS.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-ink/75">
+              Curieux et rigoureux, je me forme en continu aux nouvelles tendances du design et du web, avec une
+              conviction : un bon design ne se contente pas d’être beau, il doit servir un objectif.
             </p>
           </Reveal>
 

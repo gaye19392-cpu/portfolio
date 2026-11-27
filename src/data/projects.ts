@@ -15,8 +15,11 @@ export interface Project {
   category: ProjectCategory;
   description: string;
   image: string;
-  /** Lien vers l'étude de cas (Behance, Dribbble, site en ligne…). */
-  url: string;
+  /**
+   * Lien vers le projet en ligne (site, Behance, Dribbble…).
+   * Laissez vide tant que le projet n'est pas hébergé : la carte affiche « Bientôt en ligne ».
+   */
+  url?: string;
 }
 
 /**
@@ -30,7 +33,6 @@ export const projects: Project[] = [
     category: 'Branding',
     description: 'Identité visuelle complète pour un torréfacteur artisanal.',
     image: project1,
-    url: '#',
   },
   {
     id: 'teranga-travel',
@@ -38,7 +40,6 @@ export const projects: Project[] = [
     category: 'Web',
     description: 'Site vitrine et réservation pour une agence de voyage.',
     image: project2,
-    url: '#',
   },
   {
     id: 'pay-mobile',
@@ -46,7 +47,6 @@ export const projects: Project[] = [
     category: 'UI/UX',
     description: 'Application mobile de paiement : parcours et design system.',
     image: project3,
-    url: '#',
   },
   {
     id: 'dakar-fashion',
@@ -54,7 +54,6 @@ export const projects: Project[] = [
     category: 'Réseaux sociaux',
     description: 'Campagne Instagram et kit de visuels pour l’événement.',
     image: project4,
-    url: '#',
   },
   {
     id: 'studio-baobab',
@@ -62,7 +61,6 @@ export const projects: Project[] = [
     category: 'Web',
     description: 'Portfolio interactif pour un studio d’architecture.',
     image: project5,
-    url: '#',
   },
   {
     id: 'sahel-organics',
@@ -70,6 +68,5 @@ export const projects: Project[] = [
     category: 'Branding',
     description: 'Logo, packaging et charte graphique d’une marque bio.',
     image: project6,
-    url: '#',
   },
 ];

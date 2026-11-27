@@ -7,12 +7,11 @@ Fichier source : https://www.figma.com/make/p6cHgrOwGdOrBUwRTOwook/Sans-titre
 | Frame / calque Figma | Composant React                    | Données               |
 | -------------------- | ---------------------------------- | --------------------- |
 | Navbar               | `src/components/Navbar.tsx`        | `src/data/site.ts`    |
-| Hero                 | `src/components/Hero.tsx`          | `src/data/testimonials.ts` |
+| Hero                 | `src/components/Hero.tsx`          | `src/data/services.ts` |
 | Projects             | `src/components/Projects.tsx`      | `src/data/projects.ts` |
 | About                | `src/components/About.tsx`         | (chiffres en haut du fichier) |
 | Skills               | `src/components/Skills.tsx`        | `src/data/skills.ts`  |
 | Services             | `src/components/Services.tsx`      | `src/data/services.ts` |
-| Testimonials         | `src/components/Testimonials.tsx`  | `src/data/testimonials.ts` |
 | Contact              | `src/components/Contact.tsx`       | `src/data/site.ts`    |
 | Footer               | `src/components/Footer.tsx`        | `src/data/site.ts`    |
 | WhatsAppButton       | `src/components/WhatsAppButton.tsx`| `src/data/site.ts`    |
