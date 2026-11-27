@@ -1,0 +1,33 @@
+/**
+ * DESIGN TOKENS — source unique des valeurs visuelles.
+ * Synchronisées depuis Figma (Dev Mode → Variables). Voir FIGMA.md.
+ * Les couleurs sont stockées en "R G B" pour permettre l'opacité Tailwind (bg-brand/20).
+ */
+:root {
+  /* Couleurs */
+  --color-brand: 255 159 28; /* #FF9F1C Orange principal */
+  --color-brand-dark: 194 65 12; /* #C2410C Début du dégradé hero */
+  --color-brand-deep: 59 20 5; /* #3B1405 Fin du dégradé hero */
+  --color-ink: 42 14 2; /* #2A0E02 Texte foncé */
+  --color-card: 244 244 245; /* #F4F4F5 Gris clair des cartes */
+  --color-white: 255 255 255;
+
+  /* Rayons */
+  --radius-card: 16px;
+  --radius-panel: 24px;
+  --radius-hero: 32px;
+
+  /* Ombres */
+  --shadow-soft: 0 8px 30px -12px rgb(42 14 2 / 0.18);
+  --shadow-lift: 0 24px 50px -20px rgb(42 14 2 / 0.35);
+  --shadow-glow: 0 0 0 1px rgb(255 159 28 / 0.25), 0 10px 30px -6px rgb(255 159 28 / 0.65);
+  --shadow-glow-lg: 0 0 0 1px rgb(255 159 28 / 0.35), 0 16px 48px -6px rgb(255 159 28 / 0.85);
+
+  /* Espacements */
+  --space-section: clamp(4.5rem, 10vw, 8rem);
+  --space-gutter: clamp(1rem, 4vw, 2rem);
+  --container-max: 1240px;
+
+  /* Hauteur de la navbar (sert au scroll-margin des sections) */
+  --nav-height: 76px;
+}
