@@ -4,11 +4,11 @@ import { site } from '@/data/site';
 import { AnimatedCounter } from './ui/AnimatedCounter';
 import { Reveal } from './ui/Reveal';
 
-/** À REMPLACER : vos vrais chiffres clés. */
+/** Chiffres clés — à faire évoluer avec vos projets et clients. */
 const stats = [
-  { value: 5, suffix: '+', label: 'ans d’expérience' },
-  { value: 60, suffix: '+', label: 'projets réalisés' },
-  { value: 40, suffix: '+', label: 'clients satisfaits' },
+  { value: 8, suffix: '', label: 'outils maîtrisés' },
+  { value: 4, suffix: '', label: 'services proposés' },
+  { value: 100, suffix: '%', label: 'projets sur mesure' },
 ];
 
 /** About — frame Figma "About" : photo à gauche, texte + chiffres à droite. */
@@ -45,8 +45,8 @@ export function About() {
           {/* Texte de présentation — modifiable librement */}
           <Reveal delay={0.1}>
             <p className="mt-6 text-lg leading-relaxed text-ink/75">
-              Je m’appelle <strong className="font-semibold text-ink">Xavier Gaye</strong>, designer UI/UX et développeur
-              web basé à Dakar. Je conçois des identités visuelles, des interfaces et des sites web qui allient
+              Je m’appelle <strong className="font-semibold text-ink">Xavier Gaye</strong>, étudiant en licence
+              informatique, designer UI/UX et développeur web basé à Dakar. Je conçois des identités visuelles, des interfaces et des sites web qui allient
               esthétique, clarté et efficacité.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-ink/75">

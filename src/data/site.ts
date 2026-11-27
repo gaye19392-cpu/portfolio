@@ -24,7 +24,7 @@ export const site = {
     instagram: 'https://www.instagram.com/votre-profil',
     behance: 'https://www.behance.net/votre-profil',
     dribbble: 'https://dribbble.com/votre-profil',
-    github: 'https://github.com/votre-profil',
+    github: 'https://github.com/gaye19392-cpu',
   },
 } as const;
 
