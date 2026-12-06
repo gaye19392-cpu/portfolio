@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Xavier Gaye — Motion design (Reel 9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+  :root { --brand:#FF9F1C; --dark:#C2410C; --deep:#3B1405; --ink:#2A0E02; --cream:#FFF7EC; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ink); }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:Inter, sans-serif; color:#fff; }
+  .scene { position:absolute; inset:0; visibility:hidden; overflow:hidden; will-change:transform; }
+  .anton { font-family:Anton, sans-serif; text-transform:uppercase; font-weight:400; }
+  .abs { position:absolute; }
+  .label { font:700 30px/1 Inter, sans-serif; letter-spacing:.3em; text-transform:uppercase; }
+  .dot { display:inline-block; width:16px; height:16px; border-radius:50%; background:currentColor; margin-right:18px; vertical-align:middle; position:relative; top:-3px; }
+  .mask { overflow:hidden; }
+  .mask > span, .ltr { display:inline-block; will-change:transform; }
+
+  /* S1 — mots-chocs */
+  #s1 .w { position:absolute; left:50%; top:50%; font-size:270px; line-height:1; white-space:nowrap; opacity:0; }
+  #s1 .top, #s1 .bot { position:absolute; left:0; right:0; text-align:center; }
+  #s1 .top { top:300px; } #s1 .bot { top:1580px; }
+
+  /* S2 — identité */
+  #s2 { background:linear-gradient(160deg, #C2410C 0%, #7A2A08 55%, #3B1405 100%); }
+  #s2 .name { position:absolute; left:0; right:0; text-align:center; font-size:330px; line-height:300px; height:310px; }
+  #s2 .n1 { top:250px; color:#fff; }
+  #s2 .n2 { top:535px; color:transparent; -webkit-text-stroke:4px rgba(255,255,255,.9); }
+  #s2 .glow { left:540px; top:1250px; width:900px; height:900px; border-radius:50%; background:radial-gradient(circle, rgba(255,159,28,.75) 0%, rgba(255,159,28,0) 68%); }
+  #s2 .portrait { left:540px; bottom:0; height:1070px; width:auto; transform-origin:50% 100%; }
+  #s2 .chip { top:170px; left:0; right:0; text-align:center; color:var(--brand); }
+  #s2 .pill { left:90px; padding:26px 40px; border-radius:999px; font:800 46px/1 Inter, sans-serif; box-shadow:0 30px 60px -25px rgba(0,0,0,.6); }
+  #s2 .p1 { top:1330px; background:#fff; color:var(--ink); }
+  #s2 .p2 { top:1450px; background:var(--brand); color:var(--ink); }
+  #s2 .shade { inset:0; background:#000; opacity:0; }
+
+  /* S3 — services */
+  #s3 { background:var(--brand); color:var(--ink); }
+  #s3 .label { top:250px; left:90px; }
+  #s3 .head { top:380px; left:90px; font-size:160px; line-height:175px; }
+  #s3 .band { top:600px; left:90px; width:900px; height:270px; border-radius:32px; background:var(--ink); transform-origin:0 50%; overflow:hidden; }
+  #s3 .col { position:absolute; left:50px; top:0; }
+  #s3 .col div { height:270px; font-size:200px; line-height:270px; color:#fff; white-space:nowrap; }
+  #s3 .col div:last-child { color:var(--brand); }
+  #s3 .chips { top:920px; left:90px; width:900px; display:flex; flex-wrap:wrap; gap:18px; }
+  #s3 .chips span { font:700 36px/1 Inter, sans-serif; padding:20px 30px; border-radius:999px; border:3px solid var(--ink); }
+  #s3 .badge { left:540px; top:1360px; width:360px; height:360px; }
+
+  /* S4 — projets */
+  #s4 { background:var(--cream); color:var(--ink); }
+  #s4 .label { top:250px; left:90px; color:var(--dark); }
+  #s4 .title { top:310px; left:90px; font-size:160px; line-height:170px; }
+  #s4 .card { top:560px; left:90px; width:900px; height:675px; border-radius:40px; overflow:hidden; box-shadow:0 50px 90px -40px rgba(42,14,2,.55); background:#ddd; }
+  #s4 .card img { width:100%; height:100%; object-fit:cover; display:block; }
+  #s4 .ticker { top:1285px; left:90px; width:900px; height:140px; overflow:hidden; }
+  #s4 .ticker div { position:absolute; left:0; top:0; font-size:124px; line-height:140px; white-space:nowrap; }
+  #s4 .meta { top:1445px; left:90px; display:flex; gap:16px; align-items:center; font:700 34px/1 Inter, sans-serif; }
+  #s4 .meta .num { font-family:Anton, sans-serif; font-size:44px; letter-spacing:.04em; margin-right:8px; }
+  #s4 .meta .c { padding:16px 26px; border-radius:999px; background:var(--ink); color:#fff; }
+  #s4 .meta .live { padding:16px 26px; border-radius:999px; background:#fff; color:var(--ink); box-shadow:inset 0 0 0 3px var(--ink); }
+  #s4 .meta .live i { display:inline-block; width:14px; height:14px; border-radius:50%; background:#16a34a; margin-right:12px; }
+  #s4 .bars { top:1560px; left:90px; width:900px; display:flex; gap:12px; }
+  #s4 .bars span { flex:1; height:8px; border-radius:8px; background:rgba(42,14,2,.15); overflow:hidden; }
+  #s4 .bars b { display:block; height:100%; background:var(--ink); transform-origin:0 50%; }
+
+  /* S5 — chiffres */
+  #s5 .bar { position:absolute; top:0; width:181px; height:1920px; background:var(--ink); }
+  #s5 .label { top:250px; left:90px; color:var(--brand); }
+  #s5 .row { left:90px; width:900px; height:300px; display:flex; align-items:center; border-bottom:2px solid rgba(255,255,255,.12); }
+  #s5 .row .n { width:560px; font-size:215px; line-height:1; color:var(--brand); }
+  #s5 .row .t { font:800 48px/1.15 Inter, sans-serif; text-transform:uppercase; }
+  #s5 .marq { left:-260px; width:1600px; height:130px; overflow:hidden; display:flex; align-items:center; }
+  #s5 .marq div { white-space:nowrap; font-size:76px; line-height:1; will-change:transform; }
+  #s5 .m1 { top:1400px; background:var(--brand); color:var(--ink); transform:rotate(-6deg); }
+  #s5 .m2 { top:1400px; background:var(--cream); color:var(--ink); transform:rotate(5deg); }
+
+  /* S6 — appel à l'action */
+  #s6 { background:var(--brand); color:var(--ink); }
+  #s6 .label { top:250px; left:90px; }
+  #s6 .lines { top:330px; left:90px; }
+  #s6 .lines .mask { height:172px; }
+  #s6 .lines span { font-size:162px; line-height:178px; }
+  #s6 .hl { padding:0 26px; margin-left:-26px; border-radius:20px; background-image:linear-gradient(var(--ink), var(--ink)); background-repeat:no-repeat; background-size:0% 100%; }
+  #s6 .cta { top:1080px; left:90px; width:900px; padding:54px 56px; border-radius:44px; background:var(--ink); color:#fff; box-shadow:0 50px 90px -40px rgba(42,14,2,.7); }
+  #s6 .cta .k { color:var(--brand); font:700 28px/1 Inter, sans-serif; letter-spacing:.25em; text-transform:uppercase; }
+  #s6 .cta .r { display:flex; align-items:center; gap:28px; margin-top:38px; }
+  #s6 .cta .ic { width:92px; height:92px; border-radius:50%; display:grid; place-items:center; flex:none; }
+  #s6 .cta .ph { font:800 62px/1 Inter, sans-serif; letter-spacing:-.01em; }
+  #s6 .cta .sm { font:600 30px/1 Inter, sans-serif; color:rgba(255,255,255,.6); margin-bottom:10px; }
+  #s6 .cta .em { font:700 40px/1 Inter, sans-serif; }
+  #s6 .cta .ln { margin-top:42px; padding-top:34px; border-top:2px solid rgba(255,255,255,.14); font:700 36px/1 Inter, sans-serif; color:var(--brand); }
+
+  /* S7 — signature */
+  #s7 { background:var(--ink); }
+  #s7 .logo { top:700px; left:0; right:0; text-align:center; font-size:250px; line-height:270px; height:280px; }
+  #s7 .logo .o { color:var(--brand); }
+  #s7 .line { top:1010px; left:340px; width:400px; height:8px; border-radius:8px; background:var(--brand); transform-origin:50% 50%; }
+  #s7 .tag { top:1080px; left:0; right:0; text-align:center; font:700 36px/1.4 Inter, sans-serif; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.85); }
+  #s7 .loc { top:1200px; left:0; right:0; text-align:center; color:var(--brand); }
+
+  #grain { position:absolute; inset:0; pointer-events:none; opacity:.08; mix-blend-mode:overlay; z-index:50;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="scene" id="s1">
+    <div class="top label">Xavier Gaye</div>
+    <div class="w anton">Design</div>
+    <div class="w anton">Code</div>
+    <div class="w anton">Impact</div>
+    <div class="bot label">Portfolio — 2026</div>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="abs glow"></div>
+    <div class="abs chip label"><span class="dot"></span>Dakar · Sénégal</div>
+    <div class="name n1 anton mask" data-split>Xavier</div>
+    <div class="name n2 anton mask" data-split>Gaye</div>
+    <img class="abs portrait" src="../src/assets/images/portrait-cutout.webp" alt="">
+    <div class="abs pill p1">Designer UI/UX</div>
+    <div class="abs pill p2">&amp; Développeur Web</div>
+    <div class="abs shade"></div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="abs label"><span class="dot"></span>Services</div>
+    <div class="abs head anton mask"><span>Je crée des</span></div>
+    <div class="abs band"><div class="col anton"><div>Marques</div><div>Sites web</div><div>Applis</div><div>Contenus</div></div></div>
+    <div class="abs chips"><span>Branding</span><span>Web</span><span>UI/UX</span><span>Réseaux sociaux</span></div>
+    <svg class="abs badge" viewBox="0 0 360 360" aria-hidden="true">
+      <defs><path id="circ" d="M180,180 m-140,0 a140,140 0 1,1 280,0 a140,140 0 1,1 -280,0"/></defs>
+      <circle cx="180" cy="180" r="178" fill="#2A0E02"/>
+      <g id="ring"><text font-family="Inter" font-weight="800" font-size="27" letter-spacing="5.2" fill="#FFF7EC"><textPath href="#circ">DISPONIBLE • PROJETS FREELANCE • DAKAR • </textPath></text></g>
+      <circle cx="180" cy="180" r="74" fill="#FF9F1C"/>
+      <path d="M150 210 L210 150 M165 150 H210 V195" stroke="#2A0E02" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="abs label"><span class="dot"></span>Portfolio 2026</div>
+    <div class="abs title anton mask"><span>Mes travaux</span></div>
+    <div id="cards"></div>
+    <div class="abs ticker anton" id="ticker"></div>
+    <div id="metas"></div>
+    <div class="abs bars" id="pbars"></div>
+  </section>
+
+  <section class="scene" id="s5">
+    <div id="vbars"></div>
+    <div class="abs label"><span class="dot"></span>En chiffres</div>
+    <div class="abs row" style="top:330px"><div class="n anton" data-to="8">0</div><div class="t">Outils<br>maîtrisés</div></div>
+    <div class="abs row" style="top:640px"><div class="n anton" data-to="4">0</div><div class="t">Services<br>proposés</div></div>
+    <div class="abs row" style="top:950px"><div class="n anton" data-to="100" data-suffix="%">0</div><div class="t">Projets<br>sur mesure</div></div>
+    <div class="abs marq m2"><div class="anton">Figma ✦ Photoshop ✦ Illustrator ✦ Canva ✦ React ✦ Tailwind ✦ VS Code ✦ GitHub ✦&nbsp;</div></div>
+    <div class="abs marq m1"><div class="anton">Branding ✦ UI/UX ✦ Sites web ✦ Réseaux sociaux ✦ Motion ✦&nbsp;</div></div>
+  </section>
+
+  <section class="scene" id="s6">
+    <div class="abs label"><span class="dot"></span>Et maintenant ?</div>
+    <div class="abs lines anton">
+      <div class="mask"><span>Votre projet</span></div>
+      <div class="mask"><span>mérite un</span></div>
+      <div class="mask"><span>design qui</span></div>
+      <div class="mask"><span class="hl">marque.</span></div>
+    </div>
+    <div class="abs cta">
+      <div class="k">Parlons de votre projet</div>
+      <div class="r it">
+        <div class="ic" style="background:#25D366"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="sm">WhatsApp</div><div class="ph">+221 75 106 88 42</div></div>
+      </div>
+      <div class="r it">
+        <div class="ic" style="background:#FF9F1C"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#2A0E02" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+        <div><div class="sm">E-mail</div><div class="em">xaviergaye824@gmail.com</div></div>
+      </div>
+      <div class="ln it">Portfolio complet → lien en bio</div>
+    </div>
+  </section>
+
+  <section class="scene" id="s7">
+    <div class="abs logo anton mask" data-split>Xavier<span class="o">.</span></div>
+    <div class="abs line"></div>
+    <div class="abs tag">Designer UI/UX<br>&amp; Développeur Web</div>
+    <div class="abs loc label"><span class="dot"></span>Dakar · Sénégal</div>
+  </section>
+
+  <div id="grain"></div>
+</div>
+
+<script>
+const DURATION = 25;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eo5 = x => 1 - Math.pow(1 - x, 5);
+const eio = x => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const show = (el, on) => (el.style.visibility = on ? 'visible' : 'hidden');
+
+/* Découpe lettre par lettre (en gardant les éléments enfants comme le point orange) */
+$$('[data-split]').forEach(el => {
+  const nodes = [...el.childNodes]; el.innerHTML = '';
+  nodes.forEach(n => {
+    if (n.nodeType === 3) [...n.textContent].forEach(c => { const s = document.createElement('span'); s.className = 'ltr'; s.textContent = c; el.appendChild(s); });
+    else { n.classList.add('ltr'); el.appendChild(n); }
+  });
+});
+
+/* Projets */
+const PROJECTS = [
+  ['teranga-travel', 'Teranga Travel', 'Site web', true],
+  ['kora-coffee', 'Kora Coffee', 'Branding', false],
+  ['nafa-pay', 'Nafa Pay', 'UI/UX', true],
+  ['sunu-style', 'Sunu Style', 'Réseaux sociaux', false],
+  ['studio-baobab', 'Studio Baobab', 'Site web', true],
+  ['sahel-organics', 'Sahel Organics', 'Branding', false],
+];
+PROJECTS.forEach(([id, name, cat, live], i) => {
+  $('#cards').insertAdjacentHTML('beforeend', `<div class="abs card"><img src="../src/assets/projects/${id}/cover.webp" alt=""></div>`);
+  $('#ticker').insertAdjacentHTML('beforeend', `<div>${name}</div>`);
+  $('#metas').insertAdjacentHTML('beforeend', `<div class="abs meta"><span class="num">0${i + 1} / 06</span><span class="c">${cat}</span>${live ? '<span class="live"><i></i>En ligne</span>' : ''}</div>`);
+  $('#pbars').insertAdjacentHTML('beforeend', '<span><b></b></span>');
+});
+for (let i = 0; i < 6; i++) $('#vbars').insertAdjacentHTML('beforeend', `<div class="bar" style="left:${i * 180}px"></div>`);
+
+const S = id => $('#' + id);
+const s1 = S('s1'), s2 = S('s2'), s3 = S('s3'), s4 = S('s4'), s5 = S('s5'), s6 = S('s6'), s7 = S('s7');
+let marqW = [];
+
+/* ---------- S1 : DESIGN / CODE / IMPACT ---------- */
+const W1 = $$('#s1 .w'), L1 = $$('#s1 .label');
+const S1_START = [0.05, 0.7, 1.3], BG1 = ['#2A0E02', '#FF9F1C', '#FFF7EC'], FG1 = ['#FFFFFF', '#2A0E02', '#C2410C'];
+function r1(t) {
+  const idx = t >= S1_START[2] ? 2 : t >= S1_START[1] ? 1 : 0;
+  s1.style.background = BG1[idx];
+  L1.forEach(l => { l.style.color = FG1[idx]; l.style.opacity = prog(t, 0, .3); });
+  W1.forEach((w, i) => {
+    if (i !== idx) { w.style.opacity = 0; return; }
+    const x = prog(t, S1_START[i], S1_START[i] + .32);
+    const drift = 1 + .07 * Math.max(0, t - S1_START[i] - .32);
+    w.style.opacity = clamp(x * 3);
+    w.style.color = FG1[i];
+    w.style.letterSpacing = lerp(.28, .01, eo5(x)) + 'em';
+    w.style.transform = `translate(-50%,-50%) scale(${lerp(1.5, 1, eo5(x)) * drift})`;
+  });
+}
+
+/* ---------- S2 : identité ---------- */
+const L2a = $$('#s2 .n1 .ltr'), L2b = $$('#s2 .n2 .ltr');
+function r2(t) {
+  s2.style.clipPath = `circle(${lerp(0, 1200, eio(prog(t, 1.95, 2.5)))}px at 540px 960px)`;
+  const ex = eio(prog(t, 5.7, 6.15));
+  s2.style.transform = `translateY(${-520 * ex}px)`;
+  $('#s2 .shade').style.opacity = ex * .55;
+  const g = $('#s2 .glow');
+  g.style.opacity = prog(t, 2.3, 2.9);
+  g.style.transform = `translate(-50%,-50%) scale(${lerp(.3, 1, eo(prog(t, 2.3, 3.3))) * (1 + .05 * Math.sin(t * 3))})`;
+  L2a.forEach((l, i) => { const x = eo5(prog(t, 2.3 + i * .05, 2.85 + i * .05)); l.style.transform = `translateY(${(1 - x) * 105}%)`; });
+  L2b.forEach((l, i) => { const x = eo5(prog(t, 2.5 + i * .06, 3.05 + i * .06)); l.style.transform = `translateY(${(1 - x) * 105}%)`; });
+  const p = $('#s2 .portrait'), px = eo(prog(t, 2.6, 3.5));
+  p.style.opacity = prog(t, 2.6, 2.9);
+  p.style.transform = `translate(-50%, ${(1 - px) * 650}px) scale(${1 + .045 * prog(t, 3.5, 6.1)})`;
+  const c = $('#s2 .chip'); c.style.opacity = prog(t, 2.9, 3.3); c.style.transform = `translateY(${(1 - eo(prog(t, 2.9, 3.4))) * 30}px)`;
+  [['.p1', 3.55], ['.p2', 3.75]].forEach(([sel, st]) => {
+    const e = $('#s2 ' + sel), x = prog(t, st, st + .55);
+    e.style.opacity = clamp(x * 4); e.style.transform = `translateX(${(1 - back(x)) * -700}px)`;
+  });
+}
+
+/* ---------- S3 : services ---------- */
+const CH3 = $$('#s3 .chips span'), SWAP3 = [7.3, 8.0, 8.7];
+function r3(t) {
+  const enter = eio(prog(t, 5.7, 6.15)), exit = eio(prog(t, 9.4, 9.85));
+  s3.style.transform = `translate(${-320 * exit}px, ${(1 - enter) * 1920}px)`;
+  $('#s3 .label').style.opacity = prog(t, 6.0, 6.3);
+  $('#s3 .head span').style.transform = `translateY(${(1 - eo5(prog(t, 6.0, 6.5))) * 110}%)`;
+  $('#s3 .band').style.transform = `scaleX(${eo5(prog(t, 6.15, 6.6))})`;
+  let q = 0; SWAP3.forEach(s => (q += eio(prog(t, s, s + .3))));
+  const intro = (1 - eo5(prog(t, 6.4, 6.8))) * 270;
+  $('#s3 .col').style.transform = `translateY(${intro - q * 270}px)`;
+  const active = Math.round(q);
+  CH3.forEach((c, i) => {
+    const x = eo(prog(t, 6.5 + i * .08, 6.9 + i * .08));
+    c.style.opacity = x; c.style.transform = `translateY(${(1 - x) * 40}px)`;
+    const on = i === active && t > 6.6;
+    c.style.background = on ? '#2A0E02' : 'transparent'; c.style.color = on ? '#FFF7EC' : '#2A0E02';
+  });
+  const b = $('#s3 .badge'), bx = prog(t, 6.6, 7.2);
+  b.style.transform = `translate(-50%,-50%) scale(${back(bx) * (bx > 0 ? 1 : 0)})`;
+  $('#ring').setAttribute('transform', `rotate(${t * 40} 180 180)`);
+}
+
+/* ---------- S4 : projets ---------- */
+const CARDS = $$('#s4 .card'), TICK = $$('#ticker div'), METAS = $$('#s4 .meta'), PB = $$('#pbars b');
+const T0 = 9.85, STEP = 1.02;
+function r4(t) {
+  const enter = eio(prog(t, 9.4, 9.85));
+  s4.style.transform = `translateX(${(1 - enter) * 1080}px)`;
+  $('#s4 .label').style.opacity = prog(t, 9.7, 10.0);
+  $('#s4 .title span').style.transform = `translateY(${(1 - eo5(prog(t, 9.7, 10.2))) * 110}%)`;
+  let pos = 0; for (let k = 0; k < 5; k++) pos += eio(prog(t, T0 + k * STEP + .7, T0 + (k + 1) * STEP));
+  const intro = 1 - eo5(prog(t, 9.6, 10.25));
+  CARDS.forEach((c, i) => {
+    const d = i - pos, ad = Math.min(Math.abs(d), 1.5);
+    c.style.transform = `translateX(${d * 960 + intro * 500}px) scale(${1 - .14 * Math.min(ad, 1)}) rotate(${d * 5}deg)`;
+    c.style.zIndex = 10 - Math.round(Math.abs(d) * 2);
+    $('img', c).style.transform = `scale(${1 + .1 * Math.min(ad, 1) + .03 * (1 - Math.min(ad, 1)) * Math.sin((t - T0) * 1.2)})`;
+  });
+  TICK.forEach((e, i) => { e.style.transform = `translateY(${(i - pos + intro) * 140}px)`; });
+  METAS.forEach((e, i) => { const o = clamp(1 - Math.abs(i - pos) * 3) * (1 - intro); e.style.opacity = o; e.style.transform = `translateY(${(i - pos) * 30}px)`; });
+  PB.forEach((b, i) => { b.style.transform = `scaleX(${clamp((t - (T0 + i * STEP)) / STEP)})`; });
+}
+
+/* ---------- S5 : chiffres ---------- */
+const VB = $$('#s5 .bar'), ROWS = $$('#s5 .row'), MQ = $$('#s5 .marq');
+function r5(t) {
+  VB.forEach((b, i) => { const x = eio(prog(t, 16.0 + i * .045, 16.32 + i * .045)); b.style.transform = `scaleY(${x})`; b.style.transformOrigin = i % 2 ? '50% 100%' : '50% 0'; });
+  $('#s5 .label').style.opacity = prog(t, 16.5, 16.8);
+  ROWS.forEach((r, i) => {
+    const st = 16.55 + i * .2, x = eo5(prog(t, st, st + .6));
+    r.style.opacity = clamp(x * 2); r.style.transform = `translateX(${(1 - x) * -220}px)`;
+    const n = $('.n', r), to = +n.dataset.to;
+    n.textContent = Math.round(to * eo(prog(t, st, st + .9))) + (n.dataset.suffix || '');
+  });
+  MQ.forEach((m, i) => {
+    const x = eo5(prog(t, 17.1 + i * .12, 17.7 + i * .12));
+    m.style.transform = `translateY(${(1 - x) * 420}px) rotate(${i ? -6 : 5}deg)`;
+    m.style.visibility = t >= 17.1 + i * .12 ? 'visible' : 'hidden';
+    const w = marqW[i] || 1000, off = (t * 260) % w;
+    $('div', m).style.transform = `translateX(${i ? -off : off - w}px)`;
+  });
+}
+
+/* ---------- S6 : appel à l'action ---------- */
+const LN6 = $$('#s6 .lines .mask span'), IT6 = $$('#s6 .it');
+function r6(t) {
+  s6.style.clipPath = `circle(${lerp(0, 1250, eio(prog(t, 19.0, 19.55)))}px at 540px 960px)`;
+  $('#s6 .label').style.opacity = prog(t, 19.4, 19.7);
+  LN6.forEach((l, i) => { const x = eo5(prog(t, 19.35 + i * .11, 19.9 + i * .11)); l.style.transform = `translateY(${(1 - x) * 105}%)`; });
+  const h = eo(prog(t, 20.05, 20.45)), hl = $('#s6 .hl');
+  hl.style.backgroundSize = `${h * 100}% 100%`;
+  const c = Math.round(lerp(42, 255, h)), c2 = Math.round(lerp(14, 247, h)), c3 = Math.round(lerp(2, 236, h));
+  hl.style.color = `rgb(${c},${c2},${c3})`;
+  const cta = $('#s6 .cta'), x = prog(t, 20.4, 21.0);
+  cta.style.opacity = clamp(x * 3); cta.style.transform = `translateY(${(1 - back(x)) * 260}px)`;
+  IT6.forEach((e, i) => { const y = eo(prog(t, 20.7 + i * .15, 21.15 + i * .15)); e.style.opacity = y; e.style.transform = `translateX(${(1 - y) * 60}px)`; });
+}
+
+/* ---------- S7 : signature ---------- */
+const L7 = $$('#s7 .ltr');
+function r7(t) {
+  s7.style.clipPath = `circle(${lerp(0, 2100, eio(prog(t, 22.5, 23.1)))}px at 540px 1920px)`;
+  L7.forEach((l, i) => { const x = eo5(prog(t, 22.85 + i * .06, 23.4 + i * .06)); l.style.transform = `translateY(${(1 - x) * 105}%)`; });
+  $('#s7 .logo').style.transform = `scale(${1 + .03 * prog(t, 23.4, 25)})`;
+  $('#s7 .line').style.transform = `scaleX(${eo5(prog(t, 23.35, 23.85))})`;
+  [['.tag', 23.5], ['.loc', 23.75]].forEach(([s, st]) => { const e = $('#s7 ' + s), x = eo(prog(t, st, st + .5)); e.style.opacity = x; e.style.transform = `translateY(${(1 - x) * 30}px)`; });
+}
+
+const SCENES = [[s1, 0, 2.55, r1], [s2, 1.95, 6.15, r2], [s3, 5.7, 9.85, r3], [s4, 9.4, 16.5, r4], [s5, 16.0, 19.55, r5], [s6, 19.0, 23.1, r6], [s7, 22.5, 99, r7]];
+
+function render(t) {
+  SCENES.forEach(([el, a, b, fn]) => { const on = t >= a && t < b; show(el, on); if (on) fn(t); });
+  const f = Math.round(t * 30);
+  $('#grain').style.backgroundPosition = `${(f * 97) % 320}px ${(f * 53) % 320}px`;
+}
+
+window.DURATION = DURATION;
+window.render = render;
+window.ready = (async () => {
+  await document.fonts.ready;
+  await Promise.all([document.fonts.load('100px Anton'), document.fonts.load('800 40px Inter'), document.fonts.load('700 40px Inter')]);
+  await Promise.all($$('img').map(i => i.decode().catch(() => {})));
+  marqW = $$('#s5 .marq div').map(d => { d.innerHTML += d.innerHTML; return d.scrollWidth / 2; });
+  render(0);
+  return true;
+})();
+
+/* Aperçu dans un navigateur : lecture en boucle (désactivée pendant l'export) */
+if (!location.search.includes('capture')) {
+  window.ready.then(() => { const t0 = performance.now(); const loop = n => { render(((n - t0) / 1000) % DURATION); requestAnimationFrame(loop); }; requestAnimationFrame(loop); });
+}
+</script>
+</body>
+</html>

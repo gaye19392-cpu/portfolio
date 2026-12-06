@@ -46,6 +46,15 @@ Le script nécessite Playwright et sharp ; les maquettes des sites (`web-mockups
 
 Pour remplacer un projet conceptuel par un vrai projet client : changez ses textes dans `src/data/projects.ts`, mettez `concept: false` et ses images dans `src/assets/projects/<id>/`.
 
+## Vidéo motion design (réseaux sociaux)
+
+`motion/promo.html` contient l'animation (Reel 9:16, 1080×1920, 25 s) ; ouvrez-la dans un navigateur pour l'aperçu.
+Export en MP4 (Playwright + ffmpeg) vers `motion/out/xavier-gaye-reel.mp4` et une miniature `cover.jpg` :
+
+```bash
+node motion/render-video.cjs
+```
+
 ## Formulaire de contact
 
 Copiez `.env.example` en `.env` et renseignez `VITE_FORM_ENDPOINT` (ex. Formspree, gratuit).
