@@ -55,17 +55,18 @@ Export en MP4 (Playwright + ffmpeg) vers `motion/out/xavier-gaye-reel.mp4` et un
 node motion/render-video.cjs
 ```
 
-Voix off (synthèse vocale Kokoro, texte et calage dans `motion/voiceover.py`) → `motion/out/xavier-gaye-reel-voix.mp4` :
+Voix off française (texte et calage dans `motion/voiceover.py`) → `motion/out/xavier-gaye-reel-voix.mp4`.
+Moteur par défaut : Coqui TTS avec la voix native CSS10 (modèle : https://github.com/coqui-ai/TTS/releases/download/v0.8.0_models/tts_models--fr--css10--vits.zip) :
 
 ```bash
-pip install kokoro-onnx soundfile
+pip install coqui-tts torch torchaudio torchcodec six soundfile
 ```
 
 ```bash
-python motion/voiceover.py --models <dossier des modèles kokoro-v1.0.onnx et voices-v1.0.bin>
+python motion/voiceover.py --models <dossier tts_models--fr--css10--vits>
 ```
 
-Les modèles se téléchargent sur https://github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0).
+Le texte prononcé est écrit à l'oreille (« Dizaillne », « ouèbe », « Wattsape », « Gaï ») pour éviter que le moteur lise les mots anglais de travers.
 
 ## Formulaire de contact
 
