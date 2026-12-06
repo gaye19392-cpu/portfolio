@@ -249,19 +249,56 @@ def write_wav(path, data):
         w.writeframes(pcm.tobytes())
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
-    raw = OUT / "effets-bruts.wav"
-    write_wav(raw, build())
-    wav = OUT / "effets-sonores.wav"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw),
-                    "-af", "acompressor=threshold=-22dB:ratio=4:attack=2:release=120:makeup=2,alimiter=limit=0.89,loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", str(SR), str(wav)], check=True)
+def master(data, name, chain):
+    raw = OUT / f"{name}-brut.wav"
+    write_wav(raw, data)
+    wav = OUT / f"{name}.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af", chain, "-ar", str(SR), str(wav)], check=True)
     raw.unlink()
-    final = OUT / "xavier-gaye-reel-son.mp4"
+    return wav
+
+
+def mux(wav, name):
+    final = OUT / f"{name}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(OUT / "xavier-gaye-reel.mp4"), "-i", str(wav),
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-shortest", "-movflags", "+faststart", str(final)], check=True)
     print("OK →", final)
+
+
+def duck(music, sfx, depth=0.65, release=0.3):
+    """Baisse la musique quand un effet sonne (sidechain), pour garder les gestes lisibles."""
+    hop = SR // 200
+    mono = np.abs(sfx).mean(axis=1)
+    n = len(mono) // hop
+    env = mono[: n * hop].reshape(n, hop).max(axis=1)
+    env = env / (np.percentile(env, 99) + 1e-9)
+    rel = np.exp(-1 / (release * 200))
+    sm = np.zeros(n)
+    for i in range(n):
+        sm[i] = max(env[i], sm[i - 1] * rel if i else 0)
+    gain = 1 - depth * np.clip(sm, 0, 1)
+    g = np.interp(np.arange(len(music)), np.arange(n) * hop, gain)
+    return music * g[:, None]
+
+
+def main():
+    from music import build_music
+
+    OUT.mkdir(exist_ok=True)
+    chain = "acompressor=threshold=-22dB:ratio=4:attack=2:release=120:makeup=2,alimiter=limit=0.89,loudnorm=I=-14:TP=-1.5:LRA=9"
+    sfx = build()
+    mux(master(sfx, "effets-sonores", chain), "xavier-gaye-reel-son")
+
+    music = build_music(DURATION)
+    master(music, "musique", "loudnorm=I=-14:TP=-1.5:LRA=9")
+    # Musique sous les effets (~ -9 dB), baissée à chaque effet
+    mus = music / (np.sqrt((music ** 2).mean()) + 1e-9) * 0.065
+    mix = sfx / (np.abs(sfx).max() + 1e-9) * 0.9 + duck(mus, sfx)
+    mix /= np.abs(mix).max() + 1e-9
+    mux(master(mix, "bande-son-complete", "acompressor=threshold=-20dB:ratio=3:attack=3:release=150:makeup=1.5,"
+                                          "alimiter=limit=0.89,loudnorm=I=-14:TP=-1.5:LRA=9"),
+        "xavier-gaye-reel-musique")
 
 
 if __name__ == "__main__":

@@ -55,8 +55,12 @@ Export en MP4 (Playwright + ffmpeg) vers `motion/out/xavier-gaye-reel.mp4` et un
 node motion/render-video.cjs
 ```
 
-Bande-son d'effets et de gestes (whoosh, impacts, swipes, pops, clics, notification), entièrement synthétisée
-et calée sur l'animation (`motion/sfx.py`) → `motion/out/xavier-gaye-reel-son.mp4` :
+Bande-son entièrement synthétisée, originale et libre de droits, calée sur l'animation :
+- effets et gestes (whoosh, impacts, swipes, pops, clics, notification) : `motion/sfx.py` → `motion/out/xavier-gaye-reel-son.mp4`
+- musique de fond afro-house 120 BPM : `motion/music.py` → mixée sous les effets (baisse automatique à chaque effet)
+  dans `motion/out/xavier-gaye-reel-musique.mp4` (musique seule : `motion/out/musique.wav`)
+
+Tout se génère en une commande :
 
 ```bash
 pip install numpy
