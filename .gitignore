@@ -8,3 +8,4 @@ dist
 cv/cv-preview.png
 *.zip
 motion/out/
+__pycache__/
