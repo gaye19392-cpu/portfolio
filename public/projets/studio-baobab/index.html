@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studio Baobab — Architecture bioclimatique, Dakar</title>
+<meta name="description" content="Studio Baobab, studio d'architecture bioclimatique à Dakar. Projet conceptuel réalisé par Xavier Gaye." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   Studio Baobab — projet conceptuel (Xavier Gaye)
+   Palette : chaux, encre, argile, latérite
+   ========================================================= */
+:root{--lime:#F3F0EA;--ink:#111111;--clay:#B8865B;--laterite:#9C4A2B;--stone:#D9D3C7;--mute:#6E6A63}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Inter,system-ui,sans-serif;background:var(--lime);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block;width:100%;height:100%}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+h1,h2,h3,.big{font-family:"Space Grotesk",sans-serif;font-weight:500;letter-spacing:-.03em}
+.label{font:500 .75rem/1 "Space Grotesk",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+:focus-visible{outline:2px solid var(--laterite);outline-offset:4px}
+.demo-bar{background:var(--ink);color:var(--lime);font-size:.8rem;text-align:center;padding:.55rem 1rem}
+.demo-bar a{color:var(--clay);font-weight:600}
+
+header{position:sticky;top:0;z-index:20;background:rgba(243,240,234,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--stone)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{display:flex;align-items:center;gap:.7rem;font:700 1.1rem "Space Grotesk",sans-serif;letter-spacing:.02em}
+.logo svg{width:34px;height:34px}
+.menu{display:flex;gap:2.2rem;font-size:.92rem}
+.menu a{position:relative}.menu a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--ink);transition:width .3s}
+.menu a:hover::after{width:100%}
+.burger{display:none;background:none;border:1px solid var(--ink);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1rem}
+
+.hero{padding:4.5rem 0 3rem}
+.hero h1{font-size:clamp(3rem,9.5vw,9rem);line-height:.92}
+.hero h1 span{color:var(--laterite)}
+.hero-row{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem;align-items:end}
+.hero-row p{font-size:1.15rem;color:var(--mute);max-width:32rem;line-height:1.6}
+.hero-row .stats{display:flex;gap:3rem;justify-content:flex-end}
+.stats b{display:block;font:500 2.6rem "Space Grotesk",sans-serif}
+.stats span{font-size:.85rem;color:var(--mute)}
+.hero-visual{margin-top:3rem;aspect-ratio:21/9;border-radius:6px;overflow:hidden}
+
+section{padding:6rem 0;border-top:1px solid var(--stone)}
+.sec-head{display:grid;grid-template-columns:1fr 2fr;gap:2rem;margin-bottom:3rem}
+.sec-head h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+.f{background:none;border:1px solid var(--ink);border-radius:999px;padding:.5rem 1.1rem;font:500 .85rem Inter,sans-serif;cursor:pointer;transition:.2s}
+.f[aria-pressed=true],.f:hover{background:var(--ink);color:var(--lime)}
+.projects{display:grid;grid-template-columns:repeat(12,1fr);gap:2.5rem 1.5rem}
+.p{grid-column:span 6;cursor:pointer}
+.p:nth-child(3n+1){grid-column:span 7}.p:nth-child(3n+2){grid-column:span 5}.p:nth-child(3n){grid-column:span 12}
+.p .img{overflow:hidden;border-radius:6px;aspect-ratio:16/10;background:var(--stone)}
+.p:nth-child(3n) .img{aspect-ratio:21/8}
+.p .img svg{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.p:hover .img svg{transform:scale(1.05)}
+.p .info{display:flex;justify-content:space-between;align-items:baseline;margin-top:1rem;gap:1rem}
+.p h3{font-size:1.5rem}
+.p .info span{color:var(--mute);font-size:.9rem;white-space:nowrap}
+.p.hide{display:none}
+
+.approach{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.ap{border-top:2px solid var(--ink);padding-top:1.5rem}
+.ap .n{font:500 .9rem "Space Grotesk";color:var(--laterite)}
+.ap h3{font-size:1.7rem;margin:.8rem 0}
+.ap p{color:var(--mute);line-height:1.65}
+
+.quote{background:var(--ink);color:var(--lime)}
+.quote .big{font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.1;max-width:22ch}
+.quote .big em{color:var(--clay);font-style:normal}
+.quote .label{color:#9a958c;margin-top:2rem}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.contact h2{font-size:clamp(2.6rem,6vw,5rem);line-height:.95}
+.contact dl{margin-top:2rem;display:grid;gap:1rem}
+.contact dt{font-size:.8rem;color:var(--mute)}.contact dd{font-size:1.1rem}
+form{display:grid;gap:1.2rem}
+.fld label{display:block;font-size:.8rem;color:var(--mute);margin-bottom:.3rem}
+.fld input,.fld textarea,.fld select{width:100%;border:0;border-bottom:1.5px solid var(--ink);background:transparent;font:400 1.05rem Inter,sans-serif;padding:.6rem 0;outline:none;color:var(--ink)}
+.fld input:focus,.fld textarea:focus{border-color:var(--laterite)}
+.err{color:var(--laterite);font-size:.82rem;margin-top:.3rem;min-height:1em}
+.send{justify-self:start;background:var(--ink);color:var(--lime);border:0;border-radius:999px;padding:1rem 2rem;font:500 1rem "Space Grotesk";cursor:pointer;transition:.3s}
+.send:hover{background:var(--laterite)}
+.ok{font-weight:500;color:#2f6b3a}
+footer{border-top:1px solid var(--stone);padding:2rem 0;font-size:.85rem;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Fiche projet */
+dialog{border:0;padding:0;width:min(980px,calc(100% - 24px));max-height:90vh;border-radius:8px;background:var(--lime)}
+dialog::backdrop{background:rgba(17,17,17,.7)}
+.dl-img{aspect-ratio:21/9}
+.dl-body{padding:2rem;display:grid;grid-template-columns:2fr 1fr;gap:2rem}
+.dl-body h3{font-size:2.4rem}
+.dl-body p{color:var(--mute);line-height:1.7;margin-top:1rem}
+.dl-body dl{display:grid;gap:.8rem;font-size:.95rem}.dl-body dt{font-size:.75rem;color:var(--mute);text-transform:uppercase;letter-spacing:.15em}
+.close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--lime);cursor:pointer;font-size:1.2rem}
+
+.rv{opacity:0;transform:translateY(24px);transition:1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+@media (max-width:900px){
+  .menu{display:none}.burger{display:block}
+  .menu.open{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--lime);padding:1.5rem 20px;border-bottom:1px solid var(--stone)}
+  .hero-row,.sec-head,.contact,.dl-body{grid-template-columns:1fr}
+  .hero-row .stats{justify-content:flex-start}
+  .approach{grid-template-columns:1fr}
+  .p,.p:nth-child(n){grid-column:span 12}
+  .p:nth-child(3n) .img,.hero-visual{aspect-ratio:16/10}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">Projet conceptuel réalisé par <a href="/">Xavier Gaye</a>. Studio et projets fictifs.</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Studio Baobab, accueil">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#111"/><path d="M11 30 C12 22 13 17 14 14 L20 14 C21 17 22 22 23 30Z" fill="#F3F0EA"/><path d="M15 14 L9 7 M17 14 L17 5 M19 14 L25 7" stroke="#B8865B" stroke-width="2.2" stroke-linecap="round"/></svg>
+      STUDIO BAOBAB
+    </a>
+    <nav class="menu" id="menu" aria-label="Navigation principale"><a href="#projets">Projets</a><a href="#approche">Approche</a><a href="#studio">Studio</a><a href="#contact">Contact</a></nav>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
+  </div>
+</header>
+
+<main>
+<div class="hero wrap">
+  <p class="label rv">Architecture bioclimatique · Dakar</p>
+  <h1 class="rv">Construire<br/>avec le <span>climat</span>.</h1>
+  <div class="hero-row">
+    <p class="rv">Nous concevons des maisons, écoles et lieux de culture qui respirent : terre crue, ventilation naturelle et ombre généreuse pour bâtir durablement en Afrique de l'Ouest.</p>
+    <div class="stats rv"><div><b>42</b><span>projets livrés</span></div><div><b>12</b><span>ans de pratique</span></div><div><b>−60%</b><span>de climatisation</span></div></div>
+  </div>
+  <div class="hero-visual rv" data-arch="hero" role="img" aria-label="Illustration d'une maison bioclimatique en terre"></div>
+</div>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label">01 — Projets</p>
+      <div><h2>Une sélection de réalisations</h2>
+        <div class="filters" role="group" aria-label="Filtrer les projets">
+          <button class="f" aria-pressed="true" data-f="all">Tous</button><button class="f" aria-pressed="false" data-f="Résidentiel">Résidentiel</button><button class="f" aria-pressed="false" data-f="Culturel">Culturel</button><button class="f" aria-pressed="false" data-f="Éducation">Éducation</button>
+        </div></div>
+    </div>
+    <div class="projects" id="projects"></div>
+  </div>
+</section>
+
+<section id="approche">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">02 — Approche</p><h2>Trois principes, aucune exception</h2></div>
+    <div class="approach">
+      <div class="ap rv"><p class="n">(01)</p><h3>Matériaux locaux</h3><p>Briques de terre compressée, typha et bois de rônier : des matériaux sourcés à moins de 200 km, qui stockent la fraîcheur.</p></div>
+      <div class="ap rv"><p class="n">(02)</p><h3>Air et ombre</h3><p>Doubles toitures, moucharabiehs et patios créent une ventilation traversante qui réduit les besoins en climatisation.</p></div>
+      <div class="ap rv"><p class="n">(03)</p><h3>Avec les usagers</h3><p>Chaque projet est co-conçu avec ses habitants et construit avec des artisans du quartier.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="studio">
+  <div class="wrap">
+    <p class="label" style="margin:0 0 2rem;color:#9a958c">03 — Studio</p>
+    <p class="big rv">« Le baobab ne lutte pas contre la saison sèche : il <em>s'y prépare</em>. Nous bâtissons de la même façon. »</p>
+    <p class="label">Manifeste du studio</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="label">04 — Contact</p>
+      <h2 style="margin-top:1rem">Parlons de<br/>votre projet.</h2>
+      <dl><div><dt>Adresse</dt><dd>Sicap Liberté, Dakar</dd></div><div><dt>Email</dt><dd>hello@studiobaobab.sn (fictif)</dd></div></dl>
+    </div>
+    <form id="form" novalidate aria-label="Formulaire de contact">
+      <div class="fld"><label for="n">Nom</label><input id="n" autocomplete="name" /><p class="err" id="n-e"></p></div>
+      <div class="fld"><label for="e">Email</label><input id="e" type="email" autocomplete="email" /><p class="err" id="e-e"></p></div>
+      <div class="fld"><label for="t">Type de projet</label><select id="t"><option>Maison individuelle</option><option>Équipement public</option><option>Rénovation</option><option>Autre</option></select></div>
+      <div class="fld"><label for="m">Message</label><textarea id="m" rows="4"></textarea><p class="err" id="m-e"></p></div>
+      <button class="send" type="submit">Envoyer la demande →</button>
+      <p class="ok" id="ok" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Studio Baobab · Projet conceptuel</span><span>Design & développement : <a href="/" style="color:var(--laterite)">Xavier Gaye</a></span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dl-title">
+  <button class="close" aria-label="Fermer">✕</button>
+  <div class="dl-img" id="dl-img"></div>
+  <div class="dl-body"><div><p class="label" id="dl-type"></p><h3 id="dl-title"></h3><p id="dl-desc"></p></div><dl id="dl-meta"></dl></div>
+</dialog>
+
+<script>
+/* ---------- Générateur d'architectures (élévations SVG) ---------- */
+function arch(o){
+  const W=1600,H=700,g=o.ground||560; let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">`;
+  s+=`<defs><linearGradient id="sk${o.k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.sky[0]}"/><stop offset="1" stop-color="${o.sky[1]}"/></linearGradient>
+  <pattern id="br${o.k}" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="${o.wall}"/><path d="M0 19.5H40M20 0V10M0 10H40M0 10V20M40 10V20" stroke="#000" stroke-opacity=".08"/></pattern>
+  <pattern id="lv${o.k}" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="${o.wood}"/><rect width="14" height="4" fill="#000" opacity=".22"/></pattern></defs>`;
+  s+=`<rect width="${W}" height="${H}" fill="url(#sk${o.k})"/><circle cx="${o.sun||1300}" cy="150" r="60" fill="#fff" opacity=".55"/>`;
+  s+=`<rect y="${g}" width="${W}" height="${H-g}" fill="${o.groundC}"/>`;
+  o.blocks.forEach(b=>{
+    const [x,w,h,type]=b, y=g-h;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#br${o.k})"/>`;
+    s+=`<rect x="${x+w}" y="${y+8}" width="22" height="${h-8}" fill="#000" opacity=".18"/>`;
+    if(type==='roof'){ s+=`<path d="M${x-40} ${y-6} L${x+w+40} ${y-34} L${x+w+40} ${y-20} L${x-40} ${y+8}Z" fill="${o.roof}"/>`; for(let i=x-20;i<x+w+40;i+=36) s+=`<rect x="${i}" y="${y-30+(i-x)*-0.0}" width="6" height="26" fill="${o.roof}" opacity=".6" transform="rotate(-2 ${i} ${y})"/>`; }
+    if(type==='flat'){ s+=`<rect x="${x-30}" y="${y-18}" width="${w+60}" height="18" fill="${o.roof}"/>`; }
+    if(type==='vault'){ s+=`<path d="M${x} ${y} Q${x+w/2} ${y-120} ${x+w} ${y}Z" fill="${o.wall}" stroke="#000" stroke-opacity=".12"/>`; }
+    // ouvertures
+    const cols=Math.max(1,Math.floor(w/120)), rows=Math.max(1,Math.floor(h/150));
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const wx=x+30+c*(w-60)/cols, wy=y+30+r*(h-40)/rows, ww=(w-60)/cols-26, wh=(h-40)/rows-40;
+      if(o.screen && (r+c)%2===0) s+=`<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="url(#lv${o.k})"/>`;
+      else s+=`<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="${o.glass}"/><rect x="${wx}" y="${wy}" width="${ww}" height="${wh*.35}" fill="#fff" opacity=".12"/>`;
+    }
+  });
+  (o.trees||[]).forEach(([x,sc])=>{ s+=`<g transform="translate(${x} ${g}) scale(${sc})" fill="${o.tree}"><path d="M-12 0 C-10 -24 -9 -44 -7 -60 L7 -60 C9 -44 10 -24 12 0Z"/><path d="M-4 -58 L-26 -86 M0 -60 L0 -100 M4 -58 L26 -84" stroke="${o.tree}" stroke-width="5" stroke-linecap="round"/><circle cx="-26" cy="-92" r="16"/><circle cx="0" cy="-106" r="18"/><circle cx="26" cy="-90" r="15"/></g>`; });
+  s+=`<rect y="${g}" width="${W}" height="3" fill="#000" opacity=".15"/>`;
+  return s+'</svg>';
+}
+const A={
+  hero:{k:'h',sky:['#E9E1D3','#F3F0EA'],ground:600,groundC:'#C9B79C',wall:'#B8865B',roof:'#5B4636',wood:'#7A5A3C',glass:'#2B2B2B',screen:true,tree:'#3A3A2E',
+        blocks:[[220,520,260,'roof'],[740,420,330,'flat'],[1160,260,200,'roof']],trees:[[140,1.6],[1480,1.3]]},
+};
+const projects=[
+  {t:'Maison Ndiaye',ty:'Résidentiel',y:2025,l:'Saly',s:'320 m²',d:"Villa familiale en briques de terre compressée organisée autour d'un patio planté. La double toiture ventilée maintient 6 °C de moins qu'une construction béton.",
+   a:{k:'a',sky:['#F0D9B5','#F7ECDA'],groundC:'#D8C3A0',wall:'#C28E5C',roof:'#4A3A2C',wood:'#6E4B2E',glass:'#22313A',screen:true,tree:'#465136',blocks:[[300,700,230,'roof'],[1000,300,170,'flat']],trees:[[200,1.4],[1420,1.8]]}},
+  {t:'Centre culturel Sabar',ty:'Culturel',y:2024,l:'Rufisque',s:'1 200 m²',d:"Salle de spectacle et ateliers de danse sous une grande voûte nubienne. Les claustras en terre cuite filtrent la lumière et laissent passer le son des tambours.",
+   a:{k:'b',sky:['#F3C9A6','#FBE7D3'],groundC:'#C9A27C',wall:'#9C4A2B',roof:'#3B2418',wood:'#5C3A22',glass:'#2A1F1A',screen:true,tree:'#3B2418',blocks:[[260,560,200,'vault'],[860,560,200,'vault']],trees:[[1460,1.5]]}},
+  {t:'École de Keur Massar',ty:'Éducation',y:2023,l:'Keur Massar',s:'2 400 m²',d:"Douze salles de classe en terre et typha, protégées par un immense toit-parasol en acier. Les élèves gagnent en confort, la facture d'électricité est divisée par trois.",
+   a:{k:'c',sky:['#D9E4E2','#EEF2EF'],ground:580,groundC:'#CDBB98',wall:'#D2A574',roof:'#2E3B3A',wood:'#8A6A44',glass:'#26383A',screen:false,tree:'#36473A',blocks:[[120,420,180,'flat'],[580,420,180,'flat'],[1040,420,180,'flat']],trees:[[60,1.2],[1520,1.6]]}},
+  {t:'Résidence Fann',ty:'Résidentiel',y:2025,l:'Dakar',s:'8 logements',d:"Petit immeuble de logements avec façade en moucharabieh de bois. Chaque appartement est traversant et dispose d'une loggia ombragée.",
+   a:{k:'d',sky:['#E6DED0','#F4EFE6'],groundC:'#BFB3A0',wall:'#CFC3AE',roof:'#3C3A36',wood:'#8B6A47',glass:'#2B2B2B',screen:true,tree:'#3C4434',blocks:[[520,560,440,'flat']],trees:[[360,1.8],[1260,1.5]]}},
+  {t:'Médiathèque de Thiès',ty:'Culturel',y:2022,l:'Thiès',s:'900 m²',d:"Une bibliothèque ouverte sur un jardin de lecture. Les murs épais en latérite gardent la fraîcheur, la lumière zénithale évite tout éclairage en journée.",
+   a:{k:'e',sky:['#F2D2B2','#FAEBDD'],groundC:'#B9875E',wall:'#A85A36',roof:'#2C211B',wood:'#6B4A30',glass:'#1E1A18',screen:false,tree:'#2C211B',blocks:[[340,920,260,'flat']],trees:[[200,1.6],[1400,1.4]]}},
+  {t:'Case des tout-petits',ty:'Éducation',y:2024,l:'Mbour',s:'260 m²',d:"Crèche de quartier formée de trois cases rondes reliées par une galerie. Les enfants jouent à l'ombre, les parents participent à l'entretien.",
+   a:{k:'f',sky:['#DDE8D6','#F0F4EA'],groundC:'#C8B48C',wall:'#C89A63',roof:'#5A4A30',wood:'#7A5A3C',glass:'#2A2A22',screen:false,tree:'#3E5236',blocks:[[300,280,170,'roof'],[660,280,170,'roof'],[1020,280,170,'roof']],trees:[[1450,1.5]]}},
+];
+document.querySelector('[data-arch=hero]').innerHTML=arch(A.hero);
+document.getElementById('projects').innerHTML=projects.map((p,i)=>`
+ <article class="p rv" data-ty="${p.ty}" data-i="${i}" tabindex="0" role="button" aria-label="Voir le projet ${p.t}">
+   <div class="img">${arch(p.a)}</div>
+   <div class="info"><h3>${p.t}</h3><span>${p.ty} · ${p.l} · ${p.y}</span></div>
+ </article>`).join('');
+
+document.querySelectorAll('.f').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.f').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.p').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.ty!==b.dataset.f));
+}));
+const dlg=document.getElementById('dlg');
+function openP(i){const p=projects[i];
+  document.getElementById('dl-img').innerHTML=arch(p.a);document.getElementById('dl-type').textContent=p.ty;
+  document.getElementById('dl-title').textContent=p.t;document.getElementById('dl-desc').textContent=p.d;
+  document.getElementById('dl-meta').innerHTML=`<div><dt>Lieu</dt><dd>${p.l}</dd></div><div><dt>Année</dt><dd>${p.y}</dd></div><div><dt>Surface</dt><dd>${p.s}</dd></div>`;
+  dlg.showModal();}
+document.getElementById('projects').addEventListener('click',e=>{const a=e.target.closest('.p');if(a)openP(a.dataset.i)});
+document.getElementById('projects').addEventListener('keydown',e=>{const a=e.target.closest('.p');if(a&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openP(a.dataset.i)}});
+dlg.querySelector('.close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
+  const n=document.getElementById('n'),em=document.getElementById('e'),m=document.getElementById('m');let ok=true;
+  const set=(id,msg)=>{document.getElementById(id).textContent=msg;if(msg)ok=false};
+  set('n-e',n.value.trim().length<2?'Indiquez votre nom.':'');
+  set('e-e',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)?'':'Adresse email invalide.');
+  set('m-e',m.value.trim().length<10?'Décrivez votre projet en quelques mots (10 caractères minimum).':'');
+  document.getElementById('ok').textContent=ok?'✓ Merci ! Le studio vous répond sous 48 h (démonstration).':'';
+  if(ok)e.target.reset();
+});
+const bg=document.querySelector('.burger'),menu=document.getElementById('menu');
+bg.onclick=()=>{const o=menu.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+menu.onclick=()=>{menu.classList.remove('open');bg.setAttribute('aria-expanded',false)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'-40px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

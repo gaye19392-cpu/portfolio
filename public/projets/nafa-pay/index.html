@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Nafa Pay — Prototype d'application de paiement mobile</title>
+<meta name="description" content="Nafa Pay : prototype interactif d'application de paiement mobile. Projet conceptuel UI/UX réalisé par Xavier Gaye." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   Nafa Pay — prototype UI/UX conceptuel (Xavier Gaye)
+   ========================================================= */
+:root{--night:#0F1535;--violet:#6C4CF5;--violet-2:#8F75FF;--mint:#34E0A1;--bg:#F4F5FB;--line:#E6E8F2;--mute:#8A8FA8;--red:#F0506E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:radial-gradient(circle at 20% 20%,#2A2468 0%,#0F1535 55%);color:var(--night);min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px;border-radius:10px}
+.stage{min-height:100vh;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4rem;padding:2rem}
+.side{color:#fff;max-width:340px;justify-self:end}
+.side.r{justify-self:start}
+.side .tag{display:inline-block;background:rgba(52,224,161,.15);color:var(--mint);font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px}
+.side h1{font-size:3rem;line-height:1;margin:1rem 0;font-weight:800}
+.side h1 span{color:var(--mint)}
+.side p{color:rgba(255,255,255,.7);line-height:1.6}
+.side ul{list-style:none;margin-top:1.5rem;display:grid;gap:.8rem}
+.side li{display:flex;gap:.7rem;color:rgba(255,255,255,.85);font-size:.95rem}
+.side li::before{content:"";flex:none;width:8px;height:8px;margin-top:.45rem;border-radius:50%;background:var(--mint)}
+.side a{color:var(--mint);font-weight:700}
+.side .hint{margin-top:2rem;font-size:.85rem;color:rgba(255,255,255,.55)}
+
+/* ---------- Téléphone ---------- */
+.phone{width:390px;height:812px;border-radius:54px;background:#05070F;padding:12px;box-shadow:0 50px 100px -30px rgba(0,0,0,.7),0 0 0 2px #2b2f45 inset}
+.screen{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--bg)}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#05070F;z-index:50}
+.status{height:54px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 6px;font-size:.85rem;font-weight:700;position:relative;z-index:40}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s;background:var(--bg)}
+.view.hidden{transform:translateX(100%);opacity:0;pointer-events:none}
+.view.left{transform:translateX(-30%);opacity:0;pointer-events:none}
+.scroll{flex:1;overflow-y:auto;padding:0 22px 24px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 22px 14px}
+.icon-btn{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(15,21,53,.06)}
+.title{font-weight:800;font-size:1.05rem}
+
+/* Splash */
+#v-splash{background:linear-gradient(160deg,#6C4CF5 0%,#3B23B8 60%,#0F1535 100%);color:#fff}
+#v-splash .status{color:#fff}
+.splash{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:20px 28px 40px}
+.blob{position:relative;height:330px;margin-top:20px}
+.blob .c1,.blob .c2,.blob .c3{position:absolute;border-radius:28px}
+.blob .c1{inset:30px 40px 60px 30px;background:linear-gradient(135deg,#8F75FF,#34E0A1);transform:rotate(-8deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.blob .c2{inset:70px 20px 20px 60px;background:#0F1535;transform:rotate(6deg);padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.blob .c2 small{opacity:.6;font-size:.75rem}.blob .c2 b{font-size:1.8rem}
+.blob .c3{width:84px;height:84px;right:6px;top:0;background:var(--mint);border-radius:50%;display:grid;place-items:center;color:var(--night);font-weight:800;font-size:1.6rem;box-shadow:0 10px 30px rgba(52,224,161,.5)}
+.splash h2{font-size:2.3rem;line-height:1.05;font-weight:800}
+.splash p{opacity:.75;margin-top:.8rem;line-height:1.5}
+.cta{width:100%;background:var(--mint);color:var(--night);font-weight:800;font-size:1rem;padding:18px;border-radius:20px;margin-top:1.6rem;transition:transform .2s}
+.cta:active{transform:scale(.98)}
+.cta.violet{background:var(--violet);color:#fff}
+.cta:disabled{opacity:.4}
+
+/* Accueil */
+.hello{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.hello small{color:var(--mute);font-size:.8rem;display:block}
+.hello b{font-size:1.05rem}
+.balance{margin-top:6px;border-radius:28px;padding:22px;color:#fff;background:linear-gradient(140deg,#6C4CF5,#3B23B8);position:relative;overflow:hidden}
+.balance::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(52,224,161,.35);filter:blur(40px);right:-60px;top:-80px}
+.balance small{opacity:.75;font-size:.82rem}
+.balance .amt{display:flex;align-items:center;gap:10px;margin:.4rem 0 1.1rem;position:relative;z-index:1}
+.balance .amt b{font-size:2.1rem;font-weight:800;letter-spacing:-.02em}
+.balance .eye{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.balance .row{display:flex;justify-content:space-between;font-size:.8rem;opacity:.85;position:relative;z-index:1}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.act{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.78rem;font-weight:600}
+.act span{width:60px;height:60px;border-radius:20px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(15,21,53,.06);transition:.2s}
+.act:hover span{background:var(--violet);color:#fff}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}
+.sec b{font-size:1rem}.sec button{color:var(--violet);font-weight:700;font-size:.85rem}
+.contacts{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.contacts::-webkit-scrollbar{display:none}
+.ct{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.75rem;font-weight:600;min-width:58px}
+.ct .avatar{width:54px;height:54px}
+.tx{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.tx .ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
+.tx div{flex:1;min-width:0}
+.tx b{font-size:.92rem;display:block}.tx small{color:var(--mute);font-size:.78rem}
+.tx .v{font-weight:800;font-size:.92rem;white-space:nowrap}
+.plus{color:#12A672}.minus{color:var(--night)}
+.tabbar{height:84px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 10px 22px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.7rem;font-weight:600;color:var(--mute)}
+.tab.on{color:var(--violet)}
+
+/* Envoi */
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.search input{border:0;outline:0;flex:1;font:500 .95rem inherit;font-family:inherit;background:transparent}
+.person{display:flex;align-items:center;gap:12px;padding:10px 6px;border-radius:16px;width:100%;text-align:left}
+.person:hover{background:#fff}
+.person small{color:var(--mute);display:block;font-size:.8rem}
+.to{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px}
+.to .avatar{width:64px;height:64px;font-size:1.3rem}
+.to small{color:var(--mute)}
+.amount{text-align:center;margin:22px 0 6px;font-size:3rem;font-weight:800;letter-spacing:-.03em}
+.amount small{font-size:1.1rem;color:var(--mute);font-weight:700}
+.fee{text-align:center;color:var(--mute);font-size:.85rem;min-height:1.2em}
+.fee.err{color:var(--red);font-weight:600}
+.quick{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.quick button{background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.82rem}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.pad button{height:58px;border-radius:16px;font-size:1.45rem;font-weight:700}
+.pad button:active{background:#E3E5F2}
+.recap{background:#fff;border-radius:22px;padding:18px;margin-top:20px}
+.recap div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.recap div:last-child{border:0;font-weight:800;font-size:1.05rem}
+.recap span{color:var(--mute)}
+
+/* Succès */
+#v-success{background:linear-gradient(170deg,#34E0A1 0%,#12A672 100%);color:var(--night)}
+.ok{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.check{width:120px;height:120px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 20px 50px -10px rgba(0,0,0,.25);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.check path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .35s forwards}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ok h2{font-size:1.9rem;font-weight:800;margin-top:26px}
+.ok p{margin-top:8px;opacity:.8}
+.receipt{background:rgba(255,255,255,.55);border-radius:20px;padding:16px 20px;margin-top:24px;width:100%;text-align:left;font-size:.9rem}
+.receipt div{display:flex;justify-content:space-between;padding:5px 0}
+.chips{display:flex;gap:8px;margin-bottom:14px}
+.chips button{background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.82rem}
+.chips button[aria-pressed=true]{background:var(--night);color:#fff}
+.day{color:var(--mute);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:14px 0 8px}
+
+@media (max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center;gap:2rem}.side,.side.r{justify-self:center;text-align:center}.side ul{justify-items:center}.side.r{display:none}}
+@media (max-width:480px){
+  body{background:var(--bg)}.stage{padding:0;display:block}.side{display:none}
+  .phone{width:100%;height:100svh;border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{border-radius:0}.notch{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.check path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="side">
+    <span class="tag">Prototype UI/UX</span>
+    <h1>Nafa <span>Pay</span></h1>
+    <p>Une application de paiement mobile pensée pour envoyer de l'argent en trois gestes, même avec une connexion faible.</p>
+    <ul><li>Parcours d'envoi en 3 écrans</li><li>Frais affichés avant validation</li><li>Gros boutons, lisible en plein soleil</li></ul>
+    <p class="hint">Projet conceptuel réalisé par <a href="/">Xavier Gaye</a>. Aucune transaction réelle.</p>
+  </aside>
+
+  <div class="phone" role="application" aria-label="Prototype de l'application Nafa Pay">
+    <div class="screen">
+      <div class="notch" aria-hidden="true"></div>
+
+      <!-- 1. Splash -->
+      <section class="view" id="v-splash" aria-label="Écran d'accueil">
+        <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+        <div class="splash">
+          <div class="blob" aria-hidden="true"><div class="c1"></div><div class="c2"><small>Solde disponible</small><b>245 750 F</b><small>Awa Diop · •••• 4821</small></div><div class="c3">N</div></div>
+          <div>
+            <h2>L'argent circule,<br/>la confiance aussi.</h2>
+            <p>Envoyez, recevez et payez en quelques secondes, partout au Sénégal.</p>
+            <button class="cta" data-go="home">Commencer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Accueil -->
+      <section class="view hidden" id="v-home" aria-label="Tableau de bord">
+        <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+        <div class="topbar">
+          <div class="hello"><div class="avatar" style="background:#F2A33A">AD</div><div><small>Bonjour 👋</small><b>Awa Diop</b></div></div>
+          <button class="icon-btn" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></button>
+        </div>
+        <div class="scroll">
+          <div class="balance">
+            <small>Solde disponible</small>
+            <div class="amt"><b id="bal">245 750 F</b><button class="eye" id="eye" aria-label="Masquer le solde"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+            <div class="row"><span>•••• 4821</span><span>+ 12 500 F ce mois</span></div>
+          </div>
+          <div class="actions">
+            <button class="act" data-go="send"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>Envoyer</button>
+            <button class="act" data-toast="Votre QR code de réception est prêt."><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 7 7 17M15 17H7V9"/></svg></span>Recevoir</button>
+            <button class="act" data-toast="Scanner un QR marchand (démo)."><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span>Payer</button>
+            <button class="act" data-toast="Recharge crédit téléphonique (démo)."><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>Crédit</button>
+          </div>
+          <div class="sec"><b>Envoi rapide</b><button data-go="send">Tout voir</button></div>
+          <div class="contacts" id="quick"></div>
+          <div class="sec"><b>Activité récente</b><button data-go="history">Historique</button></div>
+          <div id="recent"></div>
+        </div>
+        <nav class="tabbar" aria-label="Navigation de l'application">
+          <button class="tab on" data-go="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg>Accueil</button>
+          <button class="tab" data-go="send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg>Envoyer</button>
+          <button class="tab" data-go="history"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>Historique</button>
+          <button class="tab" data-toast="Profil (démo)."><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</button>
+        </nav>
+      </section>
+
+      <!-- 3. Choix du destinataire -->
+      <section class="view hidden" id="v-send" aria-label="Choisir un destinataire">
+        <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+        <div class="topbar"><button class="icon-btn" data-go="home" aria-label="Retour">←</button><span class="title">Envoyer de l'argent</span><span style="width:44px"></span></div>
+        <div class="scroll">
+          <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8FA8" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input id="q" placeholder="Nom ou numéro" aria-label="Rechercher un contact" /></label>
+          <div id="people"></div>
+        </div>
+      </section>
+
+      <!-- 4. Montant -->
+      <section class="view hidden" id="v-amount" aria-label="Saisir le montant">
+        <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+        <div class="topbar"><button class="icon-btn" data-go="send" aria-label="Retour">←</button><span class="title">Montant</span><span style="width:44px"></span></div>
+        <div class="scroll" style="display:flex;flex-direction:column">
+          <div class="to" id="to"></div>
+          <div class="amount" aria-live="polite"><span id="amt">0</span> <small>FCFA</small></div>
+          <p class="fee" id="fee">Frais : 0 F</p>
+          <div class="quick"><button data-q="1000">1 000</button><button data-q="5000">5 000</button><button data-q="10000">10 000</button><button data-q="25000">25 000</button></div>
+          <div class="pad" id="pad"></div>
+          <button class="cta violet" id="next" disabled>Continuer</button>
+        </div>
+      </section>
+
+      <!-- 5. Confirmation -->
+      <section class="view hidden" id="v-confirm" aria-label="Confirmer l'envoi">
+        <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+        <div class="topbar"><button class="icon-btn" data-go="amount" aria-label="Retour">←</button><span class="title">Confirmation</span><span style="width:44px"></span></div>
+        <div class="scroll">
+          <div class="to" id="to2"></div>
+          <div class="recap" id="recap"></div>
+          <p class="fee" style="margin-top:14px">🔒 Validation sécurisée par code PIN</p>
+          <button class="cta violet" id="confirm">Confirmer l'envoi</button>
+        </div>
+      </section>
+
+      <!-- 6. Succès -->
+      <section class="view hidden" id="v-success" aria-label="Envoi réussi">
+        <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+        <div class="ok">
+          <div class="check"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#12A672" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg></div>
+          <h2>Envoi réussi !</h2><p id="ok-text"></p>
+          <div class="receipt" id="receipt"></div>
+          <button class="cta" style="background:var(--night);color:#fff" data-go="home">Retour à l'accueil</button>
+        </div>
+      </section>
+
+      <!-- 7. Historique -->
+      <section class="view hidden" id="v-history" aria-label="Historique">
+        <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+        <div class="topbar"><button class="icon-btn" data-go="home" aria-label="Retour">←</button><span class="title">Historique</span><span style="width:44px"></span></div>
+        <div class="scroll">
+          <div class="chips" role="group" aria-label="Filtrer"><button aria-pressed="true" data-h="all">Tout</button><button aria-pressed="false" data-h="in">Reçu</button><button aria-pressed="false" data-h="out">Envoyé</button></div>
+          <div id="hist"></div>
+        </div>
+      </section>
+
+      <div id="toast" role="status" aria-live="polite" style="position:absolute;left:20px;right:20px;bottom:100px;background:var(--night);color:#fff;padding:14px 18px;border-radius:16px;font-size:.88rem;font-weight:600;opacity:0;transform:translateY(10px);transition:.3s;z-index:60;pointer-events:none"></div>
+    </div>
+  </div>
+
+  <aside class="side r">
+    <span class="tag">À tester</span>
+    <p style="margin-top:1rem">Cliquez sur <b style="color:#fff">Commencer</b>, puis sur <b style="color:#fff">Envoyer</b> : choisissez un contact, tapez un montant sur le clavier et confirmez.</p>
+    <ul><li>Calcul des frais en temps réel</li><li>Contrôle du solde disponible</li><li>Historique filtrable</li></ul>
+  </aside>
+</div>
+
+<script>
+const colors=['#F2A33A','#6C4CF5','#12A672','#F0506E','#2D9CDB','#9B51E0','#E2725B'];
+const people=[{n:'Moussa Fall',p:'77 412 33 90'},{n:'Fatou Sarr',p:'76 845 11 02'},{n:'Ibrahima Ba',p:'78 230 67 45'},{n:'Aïssatou Ndiaye',p:'70 556 92 18'},{n:'Cheikh Sy',p:'77 901 48 36'},{n:'Mariama Diallo',p:'76 318 70 21'},{n:'Ousmane Gueye',p:'78 664 05 59'}];
+const ini=n=>n.split(' ').map(w=>w[0]).join('');
+const av=(p,i)=>`<div class="avatar" style="background:${colors[i%colors.length]}">${ini(p.n)}</div>`;
+const fmt=v=>v.toLocaleString('fr-FR').replace(/ | /g,' ');
+let balance=245750, hidden=false, to=null, amount='0';
+let tx=[
+  {n:'Fatou Sarr',t:'Reçu',v:15000,d:"Aujourd'hui · 08:12",k:'in'},
+  {n:'Auchan Mermoz',t:'Paiement marchand',v:-8450,d:"Hier · 19:40",k:'out'},
+  {n:'Senelec',t:'Facture électricité',v:-21300,d:"Hier · 10:05",k:'out'},
+  {n:'Moussa Fall',t:'Envoyé',v:-5000,d:"Lun. · 14:22",k:'out'},
+  {n:'Salaire',t:'Virement reçu',v:180000,d:"1 déc. · 09:00",k:'in'},
+];
+const txRow=t=>`<div class="tx"><span class="ic" style="background:${t.k==='in'?'#DDF8EC':'#ECE8FF'}">${t.k==='in'?'↙':'↗'}</span><div><b>${t.n}</b><small>${t.t} · ${t.d}</small></div><span class="v ${t.v>0?'plus':'minus'}">${t.v>0?'+':'−'} ${fmt(Math.abs(t.v))} F</span></div>`;
+function render(){
+  document.getElementById('bal').textContent=hidden?'••••••':fmt(balance)+' F';
+  document.getElementById('recent').innerHTML=tx.slice(0,4).map(txRow).join('');
+  const f=document.querySelector('[data-h][aria-pressed=true]').dataset.h;
+  document.getElementById('hist').innerHTML='<p class="day">Décembre 2026</p>'+tx.filter(t=>f==='all'||t.k===f).map(txRow).join('');
+}
+document.getElementById('quick').innerHTML=people.slice(0,6).map((p,i)=>`<button class="ct" data-person="${i}">${av(p,i)}${p.n.split(' ')[0]}</button>`).join('');
+function renderPeople(q=''){document.getElementById('people').innerHTML=people.map((p,i)=>({p,i})).filter(({p})=>(p.n+p.p).toLowerCase().includes(q.toLowerCase())).map(({p,i})=>`<button class="person" data-person="${i}">${av(p,i)}<div><b>${p.n}</b><small>+221 ${p.p}</small></div></button>`).join('')||'<p class="fee">Aucun contact trouvé.</p>';}
+renderPeople();document.getElementById('q').oninput=e=>renderPeople(e.target.value);
+
+/* Navigation entre écrans */
+const order=['splash','home','send','amount','confirm','success','history'];let cur='splash';
+function go(v){
+  const a=order.indexOf(cur), b=order.indexOf(v);
+  document.querySelectorAll('.view').forEach(el=>{const id=el.id.slice(2);el.classList.toggle('hidden',id!==v&&order.indexOf(id)>b);el.classList.toggle('left',id!==v&&order.indexOf(id)<b);});
+  cur=v; if(v==='send'){document.getElementById('q').value='';renderPeople();}
+  if(v==='home'||v==='history')render();
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.opacity=1;t.style.transform='none';clearTimeout(t._t);t._t=setTimeout(()=>{t.style.opacity=0;t.style.transform='translateY(10px)'},2200);}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){go(g.dataset.go);return;}
+  const tt=e.target.closest('[data-toast]'); if(tt){toast(tt.dataset.toast);return;}
+  const p=e.target.closest('[data-person]'); if(p){to=+p.dataset.person;amount='0';upd();
+    document.getElementById('to').innerHTML=`${av(people[to],to)}<b>${people[to].n}</b><small>+221 ${people[to].p}</small>`;go('amount');return;}
+  const q=e.target.closest('[data-q]'); if(q){amount=q.dataset.q;upd();return;}
+  const h=e.target.closest('[data-h]'); if(h){document.querySelectorAll('[data-h]').forEach(x=>x.setAttribute('aria-pressed',x===h));render();}
+});
+document.getElementById('eye').onclick=()=>{hidden=!hidden;render();};
+
+/* Clavier numérique */
+const keys=['1','2','3','4','5','6','7','8','9','00','0','⌫'];
+document.getElementById('pad').innerHTML=keys.map(k=>`<button data-k="${k}" aria-label="${k==='⌫'?'Effacer':k}">${k}</button>`).join('');
+document.getElementById('pad').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
+  if(k==='⌫')amount=amount.length>1?amount.slice(0,-1):'0'; else if(amount.length<7)amount=amount==='0'?(k==='00'?'0':k):amount+k; upd();};
+const feeOf=v=>v<=5000?0:Math.ceil(v*0.005);
+function upd(){const v=+amount, f=feeOf(v);document.getElementById('amt').textContent=fmt(v);
+  const fe=document.getElementById('fee'), nx=document.getElementById('next');
+  if(v+f>balance){fe.textContent='Solde insuffisant';fe.classList.add('err');nx.disabled=true;}
+  else{fe.classList.remove('err');fe.textContent=v===0?'Frais : 0 F':`Frais : ${fmt(f)} F${f===0?' (gratuit jusqu’à 5 000 F)':''}`;nx.disabled=v<100;}
+}
+document.getElementById('next').onclick=()=>{const v=+amount,f=feeOf(v);
+  document.getElementById('to2').innerHTML=document.getElementById('to').innerHTML;
+  document.getElementById('recap').innerHTML=`<div><span>Montant</span><b>${fmt(v)} F</b></div><div><span>Frais</span><b>${fmt(f)} F</b></div><div><span>Total débité</span><b>${fmt(v+f)} F</b></div>`;go('confirm');};
+document.getElementById('confirm').onclick=()=>{const v=+amount,f=feeOf(v);balance-=v+f;
+  tx.unshift({n:people[to].n,t:'Envoyé',v:-v,d:"À l'instant",k:'out'});
+  const ref='NP'+Math.random().toString(36).slice(2,8).toUpperCase();
+  document.getElementById('ok-text').textContent=`${fmt(v)} F envoyés à ${people[to].n}`;
+  document.getElementById('receipt').innerHTML=`<div><span>Référence</span><b>${ref}</b></div><div><span>Frais</span><b>${fmt(f)} F</b></div><div><span>Nouveau solde</span><b>${fmt(balance)} F</b></div>`;
+  go('success');};
+render();
+/* Ouverture directe d'un écran (utile pour les captures) : ?screen=home */
+const sp=new URLSearchParams(location.search).get('screen');
+if(sp==='amount'){go('send');document.querySelector('#people [data-person="1"]').click();amount='12500';upd();}
+else if(sp&&order.includes(sp))go(sp);
+</script>
+</body>
+</html>

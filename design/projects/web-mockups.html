@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8" />
+<title>Maquettes des projets web — Teranga Travel, Studio Baobab, Nafa Pay</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+/* Les sites de public/projets/ sont affichés dans des iframes, puis exportés en images (design/render.cjs) */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#999;display:grid;gap:40px;padding:40px;justify-content:center}
+.frame{position:relative;overflow:hidden}
+.f-cover{width:1200px;height:900px}.f-big{width:1600px;height:1000px}
+/* Écran à l'échelle : l'iframe garde sa vraie taille et est réduite */
+.screen{position:absolute;overflow:hidden;background:#fff}
+.screen iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+.laptop .lid{position:absolute;background:#111;border-radius:22px 22px 0 0;padding:16px 16px 0}
+.laptop .base{position:absolute;height:22px;border-radius:0 0 20px 20px;background:linear-gradient(#d6d6d6,#9a9a9a);box-shadow:0 40px 60px -20px rgba(0,0,0,.5)}
+.browser{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 50px 90px -30px rgba(0,0,0,.45);background:#fff}
+.browser .bar{height:40px;background:#ECECEC;display:flex;align-items:center;gap:8px;padding:0 16px}
+.browser .bar i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.browser .bar i:nth-child(2){background:#FEBC2E}.browser .bar i:nth-child(3){background:#28C840}
+.browser .bar span{margin-left:16px;background:#fff;border-radius:8px;padding:5px 14px;font-size:13px;color:#666}
+.phone{position:absolute;background:#0b0b0b;border-radius:46px;padding:10px;box-shadow:0 40px 70px -24px rgba(0,0,0,.55)}
+.phone .screen{border-radius:37px}
+.cap{letter-spacing:.3em;font-size:13px;text-transform:uppercase;font-weight:700}
+h1{font-weight:800;letter-spacing:-.03em;line-height:.95}
+</style></head>
+<body>
+<!--
+  screen(src, x, y, w, h, scale) : construit par le script en bas à partir des data-attributs.
+-->
+
+<!-- ===== Teranga Travel ===== -->
+<section class="frame f-cover" data-out="teranga-travel/cover" style="background:linear-gradient(150deg,#F6EEE3,#EAD4B6)">
+  <div style="position:absolute;left:60px;top:60px"><p class="cap" style="color:#D9572B">Site web · Agence de voyage</p><h1 style="font-size:68px;color:#14232B;margin-top:14px;font-family:Georgia,serif">Teranga<br/>Travel</h1></div>
+  <div class="laptop"><div class="lid" style="left:150px;top:260px;width:900px;height:560px"><div class="screen" data-src="../../public/projets/teranga-travel/index.html" data-vw="1440" style="left:16px;top:16px;width:868px;height:544px"></div></div><div class="base" style="left:90px;top:820px;width:1020px"></div></div>
+  <div class="phone" style="left:930px;top:400px;width:200px;height:420px"><div class="screen" data-src="../../public/projets/teranga-travel/index.html" data-vw="390" style="left:10px;top:10px;width:180px;height:400px"></div></div>
+</section>
+<section class="frame f-big" data-out="teranga-travel/desktop" style="background:#14232B">
+  <div class="browser" style="left:120px;top:90px;width:1360px;height:1000px"><div class="bar"><i></i><i></i><i></i><span>teranga-travel · Destinations</span></div><div class="screen" data-src="../../public/projets/teranga-travel/index.html#destinations" data-vw="1440" style="left:0;top:40px;width:1360px;height:960px"></div></div>
+</section>
+<section class="frame f-big" data-out="teranga-travel/mobile" style="background:#D9572B">
+  <div class="phone" style="left:170px;top:120px;width:360px;height:760px"><div class="screen" data-src="../../public/projets/teranga-travel/index.html" data-vw="390" style="left:10px;top:10px;width:340px;height:740px"></div></div>
+  <div class="phone" style="left:620px;top:120px;width:360px;height:760px"><div class="screen" data-src="../../public/projets/teranga-travel/index.html#destinations" data-vw="390" style="left:10px;top:10px;width:340px;height:740px"></div></div>
+  <div class="phone" style="left:1070px;top:120px;width:360px;height:760px"><div class="screen" data-src="../../public/projets/teranga-travel/index.html#circuit" data-vw="390" style="left:10px;top:10px;width:340px;height:740px"></div></div>
+</section>
+
+<!-- ===== Studio Baobab ===== -->
+<section class="frame f-cover" data-out="studio-baobab/cover" style="background:#111">
+  <div style="position:absolute;left:60px;top:60px;color:#F3F0EA"><p class="cap" style="color:#B8865B">Site web · Studio d'architecture</p><h1 style="font-size:68px;margin-top:14px">Studio<br/>Baobab</h1></div>
+  <div class="laptop"><div class="lid" style="left:150px;top:260px;width:900px;height:560px;background:#2a2a2a"><div class="screen" data-src="../../public/projets/studio-baobab/index.html" data-vw="1440" style="left:16px;top:16px;width:868px;height:544px"></div></div><div class="base" style="left:90px;top:820px;width:1020px"></div></div>
+  <div class="phone" style="left:930px;top:400px;width:200px;height:420px"><div class="screen" data-src="../../public/projets/studio-baobab/index.html" data-vw="390" style="left:10px;top:10px;width:180px;height:400px"></div></div>
+</section>
+<section class="frame f-big" data-out="studio-baobab/desktop" style="background:#D9D3C7">
+  <div class="browser" style="left:120px;top:90px;width:1360px;height:1000px"><div class="bar"><i></i><i></i><i></i><span>studio-baobab · Projets</span></div><div class="screen" data-src="../../public/projets/studio-baobab/index.html#projets" data-vw="1440" style="left:0;top:40px;width:1360px;height:960px"></div></div>
+</section>
+<section class="frame f-big" data-out="studio-baobab/mobile" style="background:#9C4A2B">
+  <div class="phone" style="left:170px;top:120px;width:360px;height:760px"><div class="screen" data-src="../../public/projets/studio-baobab/index.html" data-vw="390" style="left:10px;top:10px;width:340px;height:740px"></div></div>
+  <div class="phone" style="left:620px;top:120px;width:360px;height:760px"><div class="screen" data-src="../../public/projets/studio-baobab/index.html#projets" data-vw="390" style="left:10px;top:10px;width:340px;height:740px"></div></div>
+  <div class="phone" style="left:1070px;top:120px;width:360px;height:760px"><div class="screen" data-src="../../public/projets/studio-baobab/index.html#contact" data-vw="390" style="left:10px;top:10px;width:340px;height:740px"></div></div>
+</section>
+
+<!-- ===== Nafa Pay ===== -->
+<section class="frame f-cover" data-out="nafa-pay/cover" style="background:radial-gradient(circle at 30% 20%,#2A2468,#0F1535 65%)">
+  <div style="position:absolute;left:60px;top:60px;color:#fff"><p class="cap" style="color:#34E0A1">UI/UX · Application mobile</p><h1 style="font-size:68px;margin-top:14px">Nafa<br/><span style="color:#34E0A1">Pay</span></h1></div>
+  <div class="phone" style="left:330px;top:250px;width:300px;height:620px;transform:rotate(-8deg)"><div class="screen" data-src="../../public/projets/nafa-pay/index.html" data-vw="390" data-vh="844" style="left:10px;top:10px;width:280px;height:600px"></div></div>
+  <div class="phone" style="left:610px;top:150px;width:320px;height:660px;z-index:2"><div class="screen" data-src="../../public/projets/nafa-pay/index.html?screen=home" data-vw="390" data-vh="844" style="left:10px;top:10px;width:300px;height:640px"></div></div>
+  <div class="phone" style="left:900px;top:250px;width:300px;height:620px;transform:rotate(8deg)"><div class="screen" data-src="../../public/projets/nafa-pay/index.html?screen=amount" data-vw="390" data-vh="844" style="left:10px;top:10px;width:280px;height:600px"></div></div>
+</section>
+<section class="frame f-big" data-out="nafa-pay/flow" style="background:#F4F5FB">
+  <p class="cap" style="position:absolute;left:70px;top:56px;color:#6C4CF5">Parcours d'envoi</p>
+  <h1 style="position:absolute;left:70px;top:86px;font-size:50px;color:#0F1535">Envoyer de l'argent en 3 écrans</h1>
+  <div class="phone" style="left:110px;top:200px;width:340px;height:720px"><div class="screen" data-src="../../public/projets/nafa-pay/index.html?screen=send" data-vw="390" data-vh="844" style="left:10px;top:10px;width:320px;height:700px"></div></div>
+  <div class="phone" style="left:630px;top:200px;width:340px;height:720px"><div class="screen" data-src="../../public/projets/nafa-pay/index.html?screen=amount" data-vw="390" data-vh="844" style="left:10px;top:10px;width:320px;height:700px"></div></div>
+  <div class="phone" style="left:1150px;top:200px;width:340px;height:720px"><div class="screen" data-src="../../public/projets/nafa-pay/index.html?screen=history" data-vw="390" data-vh="844" style="left:10px;top:10px;width:320px;height:700px"></div></div>
+  <div style="position:absolute;left:470px;top:540px;font-size:40px;color:#6C4CF5">→</div><div style="position:absolute;left:990px;top:540px;font-size:40px;color:#6C4CF5">→</div>
+</section>
+<section class="frame f-big" data-out="nafa-pay/design-system" style="background:#0F1535;color:#fff;padding:70px;display:grid;grid-template-columns:1fr 1fr;gap:50px">
+  <div>
+    <p class="cap" style="color:#34E0A1">Design system</p>
+    <h1 style="font-size:56px;margin-top:16px">Clair, contrasté, lisible au soleil.</h1>
+    <p style="margin-top:20px;font-size:18px;line-height:1.6;color:rgba(255,255,255,.7)">Boutons de 56 px minimum, montants en très gros caractères, frais toujours affichés avant de valider. Les couleurs signalent clairement l'argent reçu (vert) et envoyé (violet).</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px">
+      <div style="height:120px;border-radius:20px;background:#6C4CF5;padding:14px;font-size:13px;display:flex;align-items:flex-end">Violet<br/>#6C4CF5</div>
+      <div style="height:120px;border-radius:20px;background:#34E0A1;color:#0F1535;padding:14px;font-size:13px;display:flex;align-items:flex-end">Menthe<br/>#34E0A1</div>
+      <div style="height:120px;border-radius:20px;background:#F4F5FB;color:#0F1535;padding:14px;font-size:13px;display:flex;align-items:flex-end">Brume<br/>#F4F5FB</div>
+      <div style="height:120px;border-radius:20px;background:#F0506E;padding:14px;font-size:13px;display:flex;align-items:flex-end">Alerte<br/>#F0506E</div>
+    </div>
+    <p style="margin-top:36px;font-size:15px;color:rgba(255,255,255,.6)">Typographie</p><p style="font-size:64px;font-weight:800;font-family:'Plus Jakarta Sans',Inter,sans-serif">Aa 245 750 F</p>
+  </div>
+  <div style="display:grid;gap:18px;align-content:center">
+    <div style="background:#34E0A1;color:#0F1535;border-radius:20px;padding:20px;text-align:center;font-weight:800;font-size:18px">Bouton principal</div>
+    <div style="background:#6C4CF5;border-radius:20px;padding:20px;text-align:center;font-weight:800;font-size:18px">Bouton d'action</div>
+    <div style="background:#fff;color:#0F1535;border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px"><span style="width:46px;height:46px;border-radius:14px;background:#DDF8EC;display:grid;place-items:center">↙</span><div style="flex:1"><b>Fatou Sarr</b><br/><small style="color:#8A8FA8">Reçu · Aujourd'hui</small></div><b style="color:#12A672">+ 15 000 F</b></div>
+    <div style="background:#fff;color:#0F1535;border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px"><span style="width:46px;height:46px;border-radius:14px;background:#ECE8FF;display:grid;place-items:center">↗</span><div style="flex:1"><b>Senelec</b><br/><small style="color:#8A8FA8">Facture · Hier</small></div><b>− 21 300 F</b></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div style="background:#1E2550;border-radius:16px;height:64px;display:grid;place-items:center;font-size:26px;font-weight:700">1</div><div style="background:#1E2550;border-radius:16px;height:64px;display:grid;place-items:center;font-size:26px;font-weight:700">2</div><div style="background:#1E2550;border-radius:16px;height:64px;display:grid;place-items:center;font-size:26px;font-weight:700">3</div></div>
+  </div>
+</section>
+
+<script>
+/* Insère chaque site dans son écran, à l'échelle */
+document.querySelectorAll('.screen[data-src]').forEach(el => {
+  const vw = +el.dataset.vw, w = el.clientWidth, h = el.clientHeight, k = w / vw;
+  const f = document.createElement('iframe');
+  f.src = el.dataset.src; f.width = vw; f.height = Math.ceil(h / k);
+  f.style.transform = `scale(${k})`;
+  el.appendChild(f);
+});
+</script>
+</body></html>

@@ -15,14 +15,36 @@ npm run preview    # prévisualiser le build
 
 ```
 src/
-  components/   Navbar, Hero, Projects, About, Skills, Services, Contact, Footer, WhatsAppButton (+ ui/)
+  components/   Navbar, Hero, Projects (+ ProjectModal), About, Skills, Services, Contact, Footer, WhatsAppButton (+ ui/)
   data/         site.ts, projects.ts, skills.ts, services.ts
-  assets/       images/ (WebP), icons/ (SVG)
+  assets/       images/ (WebP), projects/<projet>/ (visuels des études de cas), icons/ (SVG)
+public/projets/ démos en ligne : teranga-travel/, studio-baobab/, nafa-pay/
+design/         planches HTML des visuels de projets + render.cjs (export WebP)
   styles/       tokens.css (design tokens), globals.css
   hooks/        useActiveSection, useScrolled
 ```
 
 Tout le contenu modifiable se trouve dans `src/data/`. Le design se règle dans `src/styles/tokens.css` (voir `FIGMA.md`).
+
+## Projets (« Mes travaux »)
+
+Les 6 projets sont des **projets conceptuels** (clients imaginaires, travail réel), signalés comme tels sur le site.
+Chaque carte ouvre une étude de cas (besoin, réponse, points clés, livrables, outils, galerie) définie dans `src/data/projects.ts`.
+
+- **Démos en ligne** : `public/projets/<projet>/index.html` (HTML/CSS/JS autonome), servies sur `/projets/<projet>/`.
+- **Visuels** : planches dans `design/projects/*.html` (chaque `.frame[data-out]` = une image). Pour les régénérer :
+
+```bash
+node design/render.cjs            # toutes les planches
+```
+
+```bash
+node design/render.cjs kora-coffee   # une seule
+```
+
+Le script nécessite Playwright et sharp ; les maquettes des sites (`web-mockups.html`) intègrent directement les démos de `public/projets/`.
+
+Pour remplacer un projet conceptuel par un vrai projet client : changez ses textes dans `src/data/projects.ts`, mettez `concept: false` et ses images dans `src/assets/projects/<id>/`.
 
 ## Formulaire de contact
 

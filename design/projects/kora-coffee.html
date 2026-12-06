@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8" />
+<title>Kora Coffee — planches de marque</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* Planches de présentation Kora Coffee — chaque .frame est exporté en image (design/render.cjs) */
+:root{--esp:#2B1A12;--terra:#C4622D;--cream:#F3E7D3;--gold:#D9A441;--green:#3F5B3A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#999;display:grid;gap:40px;padding:40px;justify-content:center}
+.frame{position:relative;overflow:hidden;background:var(--cream);color:var(--esp)}
+.f-cover{width:1200px;height:900px;background:radial-gradient(circle at 70% 30%,#4a2d1d,#2B1A12 70%)}
+.f-board,.f-pack,.f-print{width:1600px;height:1000px}
+.serif{font-family:Fraunces,serif}
+.pattern{background-color:var(--terra);background-image:radial-gradient(circle at 25% 25%,rgba(243,231,211,.25) 0 7px,transparent 8px),radial-gradient(circle at 75% 75%,rgba(43,26,18,.25) 0 7px,transparent 8px);background-size:44px 44px}
+/* Sac de café */
+.bag{position:absolute;width:300px;height:430px;border-radius:14px 14px 26px 26px;box-shadow:inset -40px 0 60px -30px rgba(0,0,0,.35),inset 30px 0 40px -30px rgba(255,255,255,.18),0 40px 60px -20px rgba(0,0,0,.55)}
+.bag::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 3px,transparent 3px 9px)}
+.bag::after{content:"";position:absolute;left:40px;right:40px;top:58px;height:8px;border-radius:4px;background:rgba(0,0,0,.25)}
+.bag .lbl{position:absolute;left:28px;right:28px;top:100px;bottom:36px;border-radius:12px;background:var(--cream);display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 16px;color:var(--esp)}
+.bag .lbl svg{width:84px;height:84px}
+.bag .lbl h4{font:900 34px/1 Fraunces,serif;letter-spacing:.04em;margin-top:8px}
+.bag .lbl small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;margin-top:4px;opacity:.7}
+.bag .lbl .var{margin-top:auto;width:100%;border-top:1.5px solid var(--esp);padding-top:10px;font:700 17px Fraunces,serif}
+.bag .lbl .notes{font-size:10px;opacity:.7;margin-top:4px}
+.cup{position:absolute;width:150px;height:170px;border-radius:0 0 46px 46px;background:var(--cream);box-shadow:inset -20px 0 30px -14px rgba(0,0,0,.25),0 30px 40px -16px rgba(0,0,0,.5)}
+.cup::before{content:"";position:absolute;right:-46px;top:30px;width:60px;height:70px;border:16px solid var(--cream);border-radius:50%;border-left-color:transparent}
+.cup::after{content:"";position:absolute;left:-10px;right:-10px;top:-14px;height:24px;border-radius:50%;background:#1a0f0a;border:8px solid var(--cream)}
+.swatch{border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px}
+.swatch b{font:700 24px Fraunces,serif}
+</style></head>
+<body>
+<!-- Logo réutilisable : une calebasse de kora qui est aussi un grain de café -->
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="logo" viewBox="0 0 100 100">
+    <path d="M50 4 L50 40" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <path d="M42 10 L58 10 M42 18 L58 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="50" cy="66" rx="30" ry="30" fill="currentColor"/>
+    <path d="M50 38 C40 52 60 70 50 95" stroke="var(--logo-bg,#F3E7D3)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M38 44 L38 80 M62 44 L62 80" stroke="var(--logo-bg,#F3E7D3)" stroke-width="1.6" opacity=".55"/>
+  </symbol>
+</defs></svg>
+
+<!-- 1. Couverture -->
+<section class="frame f-cover" data-out="kora-coffee/cover">
+  <div style="position:absolute;left:70px;top:70px;color:var(--cream)">
+    <p style="letter-spacing:.35em;font-size:13px;text-transform:uppercase;opacity:.7">Identité visuelle · Packaging</p>
+    <h1 class="serif" style="font-size:110px;font-weight:900;line-height:.9;margin-top:18px">Kora<br/><span style="color:var(--gold)">Coffee</span></h1>
+    <p style="margin-top:22px;font-size:18px;max-width:330px;opacity:.8;line-height:1.5">Torréfacteur artisanal à Dakar. Le café, accordé comme une kora.</p>
+  </div>
+  <div class="bag" style="left:560px;top:280px;transform:rotate(-6deg);background:var(--terra)"><div class="lbl"><svg style="color:var(--esp)"><use href="#logo"/></svg><h4>KORA</h4><small>Coffee · Dakar</small><div class="var">Café Touba</div><p class="notes">Poivre de Guinée · clou de girofle</p></div></div>
+  <div class="bag" style="left:820px;top:230px;transform:rotate(5deg);background:var(--green)"><div class="lbl"><svg style="color:var(--esp)"><use href="#logo"/></svg><h4>KORA</h4><small>Coffee · Dakar</small><div class="var">Espresso Teranga</div><p class="notes">Cacao · caramel · notes fruitées</p></div></div>
+  <div class="cup" style="left:430px;top:690px"></div>
+  <div style="position:absolute;left:70px;bottom:60px;display:flex;gap:12px">
+    <span style="width:46px;height:46px;border-radius:50%;background:var(--terra)"></span><span style="width:46px;height:46px;border-radius:50%;background:var(--gold)"></span><span style="width:46px;height:46px;border-radius:50%;background:var(--green)"></span><span style="width:46px;height:46px;border-radius:50%;background:var(--cream)"></span>
+  </div>
+</section>
+
+<!-- 2. Planche de marque -->
+<section class="frame f-board" data-out="kora-coffee/brand-board" style="display:grid;grid-template-columns:1.1fr 1fr;gap:28px;padding:56px">
+  <div style="background:var(--esp);color:var(--cream);border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;--logo-bg:#2B1A12">
+    <svg width="230" height="230" style="color:var(--gold)"><use href="#logo"/></svg>
+    <p class="serif" style="font-size:96px;font-weight:900;letter-spacing:.06em;line-height:1;margin-top:18px">KORA</p>
+    <p style="letter-spacing:.5em;font-size:15px;text-transform:uppercase;opacity:.7;margin-top:8px">Coffee · Dakar</p>
+  </div>
+  <div style="display:grid;grid-template-rows:auto 1fr 1fr;gap:28px">
+    <div><p style="letter-spacing:.3em;font-size:12px;text-transform:uppercase;color:var(--terra);font-weight:600">Concept</p>
+      <p class="serif" style="font-size:30px;line-height:1.25;margin-top:10px">La calebasse de la kora devient un grain de café : une marque qui raconte la musique, le rituel et le savoir-faire mandingue.</p></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+      <div class="swatch" style="background:var(--esp);color:var(--cream)"><b>Espresso</b>#2B1A12</div>
+      <div class="swatch" style="background:var(--terra);color:var(--cream)"><b>Latérite</b>#C4622D</div>
+      <div class="swatch" style="background:var(--gold)"><b>Or</b>#D9A441</div>
+      <div class="swatch" style="background:var(--green);color:var(--cream)"><b>Kinkéliba</b>#3F5B3A</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:14px">
+      <div style="background:#fff;border-radius:22px;padding:26px"><p style="font-size:13px;opacity:.6">Titres · Fraunces Black</p><p class="serif" style="font-size:74px;font-weight:900;line-height:1">Aa Bb</p><p style="font-size:13px;opacity:.6;margin-top:10px">Texte · Inter Regular / Semibold</p><p style="font-size:20px">Torréfié chaque semaine à Dakar.</p></div>
+      <div class="pattern" style="border-radius:22px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Gamme packaging -->
+<section class="frame f-pack" data-out="kora-coffee/packaging" style="background:linear-gradient(180deg,#EADBC3 0 72%,#CDB592 72%)">
+  <p style="position:absolute;left:60px;top:50px;letter-spacing:.3em;font-size:13px;text-transform:uppercase;color:var(--terra);font-weight:600">Gamme · 3 cafés</p>
+  <p class="serif" style="position:absolute;left:60px;top:80px;font-size:54px;font-weight:900">Une couleur par origine</p>
+  <div class="bag" style="left:200px;top:300px;background:var(--terra)"><div class="lbl"><svg style="color:var(--esp)"><use href="#logo"/></svg><h4>KORA</h4><small>Coffee · Dakar</small><div class="var">Café Touba</div><p class="notes">Épicé · Poivre de Guinée</p></div></div>
+  <div class="bag" style="left:650px;top:260px;background:var(--green);transform:scale(1.08)"><div class="lbl"><svg style="color:var(--esp)"><use href="#logo"/></svg><h4>KORA</h4><small>Coffee · Dakar</small><div class="var">Espresso Teranga</div><p class="notes">Cacao · caramel</p></div></div>
+  <div class="bag" style="left:1100px;top:300px;background:var(--esp)"><div class="lbl"><svg style="color:var(--esp)"><use href="#logo"/></svg><h4>KORA</h4><small>Coffee · Dakar</small><div class="var">Douceur Déca</div><p class="notes">Noisette · miel</p></div></div>
+</section>
+
+<!-- 4. Papeterie & objets -->
+<section class="frame f-print" data-out="kora-coffee/stationery" style="background:var(--esp)">
+  <!-- carte de visite recto -->
+  <div style="position:absolute;left:120px;top:150px;width:520px;height:300px;border-radius:18px;background:var(--cream);transform:rotate(-7deg);box-shadow:0 40px 60px -20px rgba(0,0,0,.6);padding:40px;display:flex;flex-direction:column;justify-content:space-between">
+    <svg width="70" height="70" style="color:var(--terra)"><use href="#logo"/></svg>
+    <div><p class="serif" style="font-size:30px;font-weight:700">Mamadou Keïta</p><p style="opacity:.7">Maître torréfacteur</p><p style="margin-top:10px;font-size:15px">+221 77 000 00 00 · kora.coffee</p></div>
+  </div>
+  <!-- carte de visite verso -->
+  <div class="pattern" style="position:absolute;left:300px;top:520px;width:520px;height:300px;border-radius:18px;transform:rotate(4deg);box-shadow:0 40px 60px -20px rgba(0,0,0,.6);display:grid;place-items:center">
+    <div style="background:var(--esp);color:var(--cream);padding:18px 34px;border-radius:999px;font:900 40px Fraunces,serif;letter-spacing:.08em">KORA</div>
+  </div>
+  <!-- gobelet à emporter -->
+  <div style="position:absolute;left:1000px;top:170px;width:260px;height:400px;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);background:var(--terra);box-shadow:inset -40px 0 50px -30px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cream);--logo-bg:#C4622D">
+    <svg width="110" height="110"><use href="#logo"/></svg><p class="serif" style="font-size:42px;font-weight:900;margin-top:8px">KORA</p>
+  </div>
+  <div style="position:absolute;left:985px;top:150px;width:290px;height:36px;border-radius:12px;background:var(--cream)"></div>
+  <!-- tote bag -->
+  <div style="position:absolute;left:1220px;top:470px;width:300px;height:340px;background:#E8D9BF;border-radius:6px;box-shadow:0 40px 60px -20px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--esp)">
+    <div style="position:absolute;top:-90px;width:150px;height:120px;border:14px solid #E8D9BF;border-bottom:0;border-radius:80px 80px 0 0"></div>
+    <svg width="110" height="110"><use href="#logo"/></svg><p class="serif" style="font-size:26px;font-weight:700;margin-top:10px;text-align:center;line-height:1.1">Le café,<br/>accordé.</p>
+  </div>
+</section>
+</body></html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8" />
+<title>Sahel Organics — planches de marque</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+/* Planches Sahel Organics — chaque .frame est exporté en image (design/render.cjs) */
+:root{--deep:#2F4A34;--sage:#8A9A6B;--sand:#EAD9B8;--ochre:#C98B2B;--hib:#9E2A4B;--paper:#F7F1E5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,sans-serif;background:#999;display:grid;gap:40px;padding:40px;justify-content:center}
+.frame{position:relative;overflow:hidden;background:var(--paper);color:var(--deep)}
+.f-cover{width:1200px;height:900px}
+.f-big{width:1600px;height:1000px}
+.serif{font-family:"DM Serif Display",serif;font-weight:400}
+.cap{letter-spacing:.3em;font-size:12px;text-transform:uppercase;font-weight:700}
+/* Bocal */
+.jar{position:absolute;display:flex;flex-direction:column;align-items:center}
+.jar .lid{width:78%;height:46px;border-radius:10px 10px 4px 4px;background:var(--deep);box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
+.jar .body{width:100%;flex:1;border-radius:22px 22px 30px 30px;box-shadow:inset -30px 0 40px -20px rgba(0,0,0,.25),inset 20px 0 30px -20px rgba(255,255,255,.35),0 40px 60px -24px rgba(47,74,52,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.label{background:var(--paper);border-radius:12px;width:100%;padding:16px 12px;text-align:center;color:var(--deep)}
+.label svg{width:44px;height:44px;margin:0 auto}
+.label .b{font:400 13px "DM Serif Display",serif;letter-spacing:.06em;margin-top:2px}
+.label h4{font:400 28px/1 "DM Serif Display",serif;margin-top:10px}
+.label small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-top:6px;opacity:.7}
+.label .w{margin-top:10px;font-size:11px;font-weight:700}
+/* Bouteille */
+.bottle{position:absolute;display:flex;flex-direction:column;align-items:center}
+.bottle .cap2{width:46px;height:40px;border-radius:6px;background:var(--deep)}
+.bottle .neck{width:54px;height:40px;background:rgba(201,139,43,.85)}
+.bottle .body{width:100%;flex:1;border-radius:46px 46px 22px 22px;background:linear-gradient(90deg,#B07A22,#D9A548 40%,#B07A22);box-shadow:0 40px 60px -24px rgba(47,74,52,.55);display:flex;align-items:flex-end;padding:20px 16px}
+/* Boîte */
+.box{position:absolute;border-radius:10px;box-shadow:0 40px 60px -24px rgba(47,74,52,.55),inset -26px 0 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;padding:20px}
+.pat{background-image:radial-gradient(circle,rgba(247,241,229,.35) 2px,transparent 3px);background-size:18px 18px}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <!-- Logo : un soleil du Sahel qui se lève derrière une feuille -->
+  <symbol id="lg" viewBox="0 0 60 60">
+    <path d="M8 34 A22 22 0 0 1 52 34 Z" fill="#C98B2B"/>
+    <path d="M30 56 C14 46 14 28 30 14 C46 28 46 46 30 56Z" fill="currentColor"/>
+    <path d="M30 52 L30 22" stroke="#F7F1E5" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M30 40 L23 33 M30 32 L37 26" stroke="#F7F1E5" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
+
+<!-- 1. Couverture -->
+<section class="frame f-cover" data-out="sahel-organics/cover" style="background:linear-gradient(180deg,#EFE3CB 0 68%,#D9C49B 68%)">
+  <div style="position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:#E8C27A;opacity:.55"></div>
+  <div style="position:absolute;left:64px;top:64px">
+    <p class="cap" style="color:var(--ochre)">Identité visuelle · Packaging</p>
+    <div style="display:flex;align-items:center;gap:16px;margin-top:22px"><svg width="86" height="86" style="color:var(--deep)"><use href="#lg"/></svg><h1 class="serif" style="font-size:72px;line-height:.95">Sahel<br/><i>Organics</i></h1></div>
+    <p style="margin-top:20px;font-size:18px;max-width:340px;line-height:1.5;opacity:.85">Super-aliments et cosmétiques bio, cueillis au Sénégal.</p>
+  </div>
+  <div class="jar" style="left:470px;top:420px;width:200px;height:300px"><div class="lid"></div><div class="body" style="background:#E9D7AE"><div class="label"><svg style="color:var(--deep)"><use href="#lg"/></svg><p class="b">Sahel Organics</p><h4>Baobab</h4><small>Poudre de pain de singe</small><p class="w">250 g · Bio</p></div></div></div>
+  <div class="box pat" style="left:700px;top:330px;width:220px;height:390px;background-color:var(--hib)"><div class="label"><svg style="color:var(--hib)"><use href="#lg"/></svg><p class="b">Sahel Organics</p><h4 style="color:var(--hib)">Bissap</h4><small>Fleurs d'hibiscus</small><p class="w">Infusion · 100 g</p></div></div>
+  <div class="jar" style="left:950px;top:520px;width:170px;height:200px"><div class="lid" style="background:var(--ochre)"></div><div class="body" style="background:#F4EBD9"><div class="label" style="padding:10px"><h4 style="font-size:22px;margin:0">Karité</h4><small>Beurre brut</small></div></div></div>
+</section>
+
+<!-- 2. Planche de marque -->
+<section class="frame f-big" data-out="sahel-organics/brand-board" style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:24px;padding:52px">
+  <div style="grid-row:span 2;background:var(--deep);border-radius:30px;color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <svg width="200" height="200" style="color:var(--sage)"><use href="#lg"/></svg>
+    <p class="serif" style="font-size:64px;line-height:1;margin-top:18px">Sahel<br/><i>Organics</i></p>
+    <p class="cap" style="margin-top:20px;opacity:.7">Cueilli au Sénégal</p>
+  </div>
+  <div style="background:#fff;border-radius:30px;padding:34px">
+    <p class="cap" style="color:var(--ochre)">Concept</p>
+    <p class="serif" style="font-size:30px;line-height:1.2;margin-top:14px">Le soleil du Sahel se lève derrière une feuille : la force de la nature, transformée avec respect.</p>
+    <p style="margin-top:16px;opacity:.75;line-height:1.6">Une marque chaleureuse et sobre, pensée pour l'épicerie fine et l'export.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:12px">
+    <div style="background:var(--deep);color:var(--paper);border-radius:18px;padding:14px 18px;grid-column:span 2"><b class="serif" style="font-size:22px">Forêt</b> · #2F4A34</div>
+    <div style="background:var(--sage);color:var(--paper);border-radius:18px;padding:14px 18px"><b class="serif" style="font-size:20px">Sauge</b><br/>#8A9A6B</div>
+    <div style="background:var(--ochre);color:var(--paper);border-radius:18px;padding:14px 18px"><b class="serif" style="font-size:20px">Ocre</b><br/>#C98B2B</div>
+    <div style="background:var(--hib);color:var(--paper);border-radius:18px;padding:14px 18px"><b class="serif" style="font-size:20px">Bissap</b><br/>#9E2A4B</div>
+    <div style="background:var(--sand);border-radius:18px;padding:14px 18px"><b class="serif" style="font-size:20px">Sable</b><br/>#EAD9B8</div>
+  </div>
+  <div style="background:var(--sand);border-radius:30px;padding:34px">
+    <p class="cap" style="opacity:.7">Typographies</p>
+    <p class="serif" style="font-size:86px;line-height:1;margin-top:12px">Aa <i>Aa</i></p>
+    <p style="opacity:.7;margin-top:4px">DM Serif Display · Manrope</p>
+    <p style="font-weight:700;margin-top:12px;font-size:18px">100 % naturel, 0 % compromis.</p>
+  </div>
+  <div style="background:var(--paper);border:2px solid var(--deep);border-radius:30px;padding:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:center;text-align:center">
+    <div><div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--sage);display:grid;place-items:center;color:#fff;font-weight:700">BIO</div><p style="font-size:13px;margin-top:8px;font-weight:600">Certifié bio</p></div>
+    <div><div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--ochre);display:grid;place-items:center;color:#fff;font-weight:700">♀</div><p style="font-size:13px;margin-top:8px;font-weight:600">Coopératives de femmes</p></div>
+    <div><div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--hib);display:grid;place-items:center;color:#fff;font-weight:700">↻</div><p style="font-size:13px;margin-top:8px;font-weight:600">Emballage recyclable</p></div>
+  </div>
+</section>
+
+<!-- 3. Gamme complète -->
+<section class="frame f-big" data-out="sahel-organics/range" style="background:linear-gradient(180deg,#F3E8D3 0 70%,#DCC8A2 70%)">
+  <p class="cap" style="position:absolute;left:60px;top:54px;color:var(--ochre)">La gamme</p>
+  <p class="serif" style="position:absolute;left:60px;top:82px;font-size:56px">Quatre trésors du Sahel</p>
+  <div class="jar" style="left:150px;top:380px;width:230px;height:340px"><div class="lid"></div><div class="body" style="background:#E9D7AE"><div class="label"><svg style="color:var(--deep)"><use href="#lg"/></svg><p class="b">Sahel Organics</p><h4>Baobab</h4><small>Poudre de pain de singe</small><p class="w">250 g · Riche en vitamine C</p></div></div></div>
+  <div class="box pat" style="left:500px;top:300px;width:240px;height:420px;background-color:var(--hib)"><div class="label"><svg style="color:var(--hib)"><use href="#lg"/></svg><p class="b">Sahel Organics</p><h4 style="color:var(--hib)">Bissap</h4><small>Fleurs d'hibiscus</small><p class="w">Infusion · 100 g</p></div></div>
+  <div class="bottle" style="left:870px;top:300px;width:180px;height:420px"><div class="cap2"></div><div class="neck"></div><div class="body"><div class="label" style="padding:12px 8px"><svg style="color:var(--deep);width:36px;height:36px"><use href="#lg"/></svg><h4 style="font-size:24px">Moringa</h4><small>Huile pressée à froid</small><p class="w">50 ml</p></div></div></div>
+  <div class="jar" style="left:1180px;top:500px;width:230px;height:220px"><div class="lid" style="background:var(--ochre)"></div><div class="body" style="background:#F4EBD9"><div class="label" style="padding:12px"><h4 style="font-size:26px;margin:0">Karité</h4><small>Beurre brut · 150 g</small></div></div></div>
+</section>
+
+<!-- 4. Étiquette en détail -->
+<section class="frame f-big" data-out="sahel-organics/label" style="background:var(--deep);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:80px;gap:60px;color:var(--paper)">
+  <div style="background:var(--paper);color:var(--deep);border-radius:24px;padding:46px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:12px"><svg width="56" height="56" style="color:var(--deep)"><use href="#lg"/></svg><span class="serif" style="font-size:24px">Sahel Organics</span></div><span class="cap" style="background:var(--sage);color:#fff;padding:8px 12px;border-radius:999px">Bio</span></div>
+    <h2 class="serif" style="font-size:96px;line-height:1;margin-top:30px">Baobab</h2>
+    <p class="cap" style="margin-top:8px;color:var(--ochre)">Poudre de pain de singe · 250 g</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;text-align:center">
+      <div style="border:1.5px solid var(--deep);border-radius:16px;padding:14px"><b class="serif" style="font-size:30px">×6</b><p style="font-size:12px">vitamine C vs l'orange</p></div>
+      <div style="border:1.5px solid var(--deep);border-radius:16px;padding:14px"><b class="serif" style="font-size:30px">44 %</b><p style="font-size:12px">de fibres</p></div>
+      <div style="border:1.5px solid var(--deep);border-radius:16px;padding:14px"><b class="serif" style="font-size:30px">100 %</b><p style="font-size:12px">fruit séché</p></div>
+    </div>
+    <p style="margin-top:26px;font-size:14px;line-height:1.6;opacity:.8">Cueilli à la main dans la région de Thiès par la coopérative des femmes de Ndiass. Ajoutez 2 cuillères dans un jus, un yaourt ou un bouye glacé.</p>
+  </div>
+  <div>
+    <p class="cap" style="color:var(--ochre)">Système d'étiquettes</p>
+    <p class="serif" style="font-size:54px;line-height:1.05;margin-top:16px">Une grille, quatre couleurs, une lecture en 3 secondes.</p>
+    <p style="margin-top:20px;font-size:18px;opacity:.8;line-height:1.6">Nom du produit en grand, bénéfices chiffrés, origine et coopérative mises en avant : le client sait immédiatement ce qu'il achète et qui il soutient.</p>
+  </div>
+</section>
+</body></html>

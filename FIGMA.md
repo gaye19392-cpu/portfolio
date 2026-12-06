@@ -8,7 +8,7 @@ Fichier source : https://www.figma.com/make/p6cHgrOwGdOrBUwRTOwook/Sans-titre
 | -------------------- | ---------------------------------- | --------------------- |
 | Navbar               | `src/components/Navbar.tsx`        | `src/data/site.ts`    |
 | Hero                 | `src/components/Hero.tsx`          | `src/data/services.ts` |
-| Projects             | `src/components/Projects.tsx`      | `src/data/projects.ts` |
+| Projects             | `src/components/Projects.tsx` + `ProjectModal.tsx` | `src/data/projects.ts` |
 | About                | `src/components/About.tsx`         | (chiffres en haut du fichier) |
 | Skills               | `src/components/Skills.tsx`        | `src/data/skills.ts`  |
 | Services             | `src/components/Services.tsx`      | `src/data/services.ts` |
