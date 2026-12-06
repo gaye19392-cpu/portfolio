@@ -18,12 +18,12 @@ export const site = {
   },
   // À REMPLACER : lien vers votre CV (placez le PDF dans /public/cv-xavier-gaye.pdf)
   cvUrl: '/cv-xavier-gaye.pdf',
-  // À COMPLÉTER : vos réseaux sociaux (supprimez ceux que vous n'utilisez pas)
+  // Réseaux sociaux : laissez '' pour masquer une icône tant que le profil n'existe pas.
   socials: {
-    linkedin: 'https://www.linkedin.com/in/votre-profil',
-    instagram: 'https://www.instagram.com/votre-profil',
-    behance: 'https://www.behance.net/votre-profil',
-    dribbble: 'https://dribbble.com/votre-profil',
+    linkedin: '',
+    instagram: 'https://www.instagram.com/chinra990/',
+    behance: '',
+    dribbble: '',
     github: 'https://github.com/gaye19392-cpu',
   },
 } as const;

@@ -10,11 +10,11 @@ const items: { key: keyof typeof site.socials; label: string; icon: IconType }[]
   { key: 'github', label: 'GitHub', icon: FaGithub },
 ];
 
-/** Icônes de réseaux sociaux (liens définis dans src/data/site.ts). */
+/** Icônes de réseaux sociaux (liens définis dans src/data/site.ts ; un lien vide masque l'icône). */
 export function SocialLinks({ className = '', itemClassName = '' }: { className?: string; itemClassName?: string }) {
   return (
     <ul className={`flex flex-wrap gap-3 ${className}`}>
-      {items.map(({ key, label, icon: Icon }) => (
+      {items.filter(({ key }) => site.socials[key]).map(({ key, label, icon: Icon }) => (
         <li key={key}>
           <a
             href={site.socials[key]}
