@@ -48,12 +48,24 @@ Pour remplacer un projet conceptuel par un vrai projet client : changez ses text
 
 ## Vidéo motion design (réseaux sociaux)
 
-`motion/promo.html` contient l'animation (Reel 9:16, 1080×1920, 25 s) ; ouvrez-la dans un navigateur pour l'aperçu.
+`motion/promo.html` contient l'animation (Reel 9:16, 1080×1920, 27 s) ; ouvrez-la dans un navigateur pour l'aperçu.
 Export en MP4 (Playwright + ffmpeg) vers `motion/out/xavier-gaye-reel.mp4` et une miniature `cover.jpg` :
 
 ```bash
 node motion/render-video.cjs
 ```
+
+Voix off (synthèse vocale Kokoro, texte et calage dans `motion/voiceover.py`) → `motion/out/xavier-gaye-reel-voix.mp4` :
+
+```bash
+pip install kokoro-onnx soundfile
+```
+
+```bash
+python motion/voiceover.py --models <dossier des modèles kokoro-v1.0.onnx et voices-v1.0.bin>
+```
+
+Les modèles se téléchargent sur https://github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0).
 
 ## Formulaire de contact
 

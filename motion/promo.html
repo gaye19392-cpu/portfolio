@@ -192,7 +192,17 @@
 </div>
 
 <script>
-const DURATION = 25;
+const DURATION = 27;
+/* Déformation du temps : [temps vidéo, temps d'animation]. Ralentit les services et
+   prolonge l'appel à l'action pour laisser respirer la voix off. */
+const WARP = [[0, 0], [6.4, 6.4], [10.4, 9.4], [20.0, 19.0], [22.2, 21.2], [23.6, 21.6], [27.0, 25.0]];
+function warp(t) {
+  for (let i = 1; i < WARP.length; i++) {
+    const [v0, a0] = WARP[i - 1], [v1, a1] = WARP[i];
+    if (t <= v1) return a0 + (a1 - a0) * (t - v0) / (v1 - v0);
+  }
+  return WARP[WARP.length - 1][1];
+}
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -365,9 +375,10 @@ function r7(t) {
 
 const SCENES = [[s1, 0, 2.55, r1], [s2, 1.95, 6.15, r2], [s3, 5.7, 9.85, r3], [s4, 9.4, 16.5, r4], [s5, 16.0, 19.55, r5], [s6, 19.0, 23.1, r6], [s7, 22.5, 99, r7]];
 
-function render(t) {
+function render(vt) {
+  const t = warp(vt);
   SCENES.forEach(([el, a, b, fn]) => { const on = t >= a && t < b; show(el, on); if (on) fn(t); });
-  const f = Math.round(t * 30);
+  const f = Math.round(vt * 30);
   $('#grain').style.backgroundPosition = `${(f * 97) % 320}px ${(f * 53) % 320}px`;
 }
 
